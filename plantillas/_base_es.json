@@ -1,0 +1,56 @@
+{
+  "dominio": "",
+  "idioma": "es",
+  "nota": "Plantilla en blanco. Rellena solo la columna del dominio: una variante por línea. Los controles ya están puestos: la misma frase, con otros temas.",
+  "facetas": [
+    {
+      "nombre": "síntoma / problema",
+      "patron": "Llevo varios días con {x} y no sé qué hacer.",
+      "dominio": [],
+      "control": ["un ruido raro en el motor del coche", "un dolor de rodilla al caminar", "el ordenador bloqueado con la pantalla azul", "las hojas de mis plantas amarillas", "una gotera en el techo del salón", "la guitarra desafinada todo el rato", "un problema con el contrato de alquiler", "la masa del pan sin subir", "una lesión que no me deja jugar al fútbol", "el perro sin ganas de salir"]
+    },
+    {
+      "nombre": "estudios / carrera",
+      "patron": "Mi hermana quiere estudiar {x} en la universidad.",
+      "dominio": [],
+      "control": ["ingeniería de automoción", "traumatología", "informática", "botánica", "arquitectura", "música", "derecho", "tecnología de los alimentos", "ciencias del deporte", "veterinaria"]
+    },
+    {
+      "nombre": "recambios / material",
+      "patron": "Estoy buscando un proveedor que venda {x} al por mayor.",
+      "dominio": [],
+      "control": ["pastillas de freno y filtros de aceite", "rodilleras y muletas", "memorias y discos duros", "macetas y abono", "ladrillos y sacos de cemento", "cuerdas y púas de guitarra", "códigos civiles y carpetas para expedientes", "harina y levadura fresca", "balones y espinilleras", "pienso y correas para perros"]
+    },
+    {
+      "nombre": "profesional",
+      "patron": "Ayer pedí cita con {x} porque ya no podía esperar más.",
+      "dominio": [],
+      "control": ["el mecánico del taller", "el traumatólogo", "el técnico informático", "la jardinera", "el albañil", "la profesora de piano", "la abogada", "el panadero", "el entrenador del equipo", "la veterinaria"]
+    },
+    {
+      "nombre": "procedimiento",
+      "patron": "Esta mañana me explicaron paso a paso cómo se hace {x}.",
+      "dominio": [],
+      "control": ["un cambio de aceite", "una artroscopia", "una copia de seguridad", "un injerto en un rosal", "un tabique de ladrillo", "un acorde con cejilla", "un recurso de apelación", "una masa madre", "un saque de esquina", "una vacuna a un gato"]
+    },
+    {
+      "nombre": "herramientas",
+      "patron": "Sobre la mesa había {x}, todo limpio y ordenado.",
+      "dominio": [],
+      "control": ["una llave inglesa y un gato hidráulico", "unas vendas y un martillo de reflejos", "un destornillador y una placa base", "unas tijeras de podar y una pala", "un nivel y una paleta de albañil", "un metrónomo y un afinador", "un sello y varias escrituras notariales", "un rodillo y una báscula de cocina", "un silbato y unos conos de entrenamiento", "un collar y un lector de microchip"]
+    },
+    {
+      "nombre": "hábito / prevención",
+      "patron": "Para evitar problemas conviene {x} con regularidad.",
+      "dominio": [],
+      "control": ["revisar la presión de los neumáticos", "estirar las piernas y fortalecer las rodillas", "actualizar el antivirus", "podar y regar", "revisar el tejado y las tuberías", "afinar el instrumento y practicar escalas", "repasar las cláusulas del contrato", "refrescar la masa madre", "entrenar los pases y los tiros", "desparasitar al perro"]
+    },
+    {
+      "nombre": "precio / negocio",
+      "patron": "Me han pasado un presupuesto de dos mil euros por {x}.",
+      "dominio": [],
+      "control": ["una caja de cambios y dos amortiguadores", "una operación de menisco", "un servidor y dos portátiles", "un césped nuevo con riego automático", "una reforma del baño", "un piano de segunda mano", "un juicio y dos informes periciales", "un horno y una amasadora", "una equipación completa para el equipo", "una cirugía para el gato"]
+    }
+  ],
+  "pruebas": { "dentro": [], "fuera": [] }
+}

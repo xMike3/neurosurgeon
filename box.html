@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#08090b">
+<title>NeuroSurgeon · Box en vivo</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="NeuroSurgeon">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="/box.css">
+<link rel="stylesheet" href="/comun.css">
+</head>
+<body>
+<header class="cab barra">
+  <a class="logo" href="/" aria-label="NeuroSurgeon: inicio"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#0e1217"/><g fill="none" stroke="#3d4955" stroke-width="1.1" stroke-dasharray="1.1 1.7"><ellipse cx="6.5" cy="15" rx="2.3" ry="9.5"/><ellipse cx="12.2" cy="15" rx="2.3" ry="9.5"/><ellipse cx="17.8" cy="15" rx="2.3" ry="9.5"/><ellipse cx="23.5" cy="15" rx="2.3" ry="9.5"/></g><path d="M6.5 19.5L12.2 10.5L17.8 17L23.5 9" fill="none" stroke="#ff9a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="19.5" r="1.8" fill="#c2367f"/><circle cx="12.2" cy="10.5" r="1.8" fill="#f0603a"/><circle cx="17.8" cy="17" r="1.8" fill="#ffb347"/><circle cx="23.5" cy="9" r="2.2" fill="#fff4cf"/></svg><span>NeuroSurgeon</span></a>
+  <nav class="salas" aria-label="Salas"><a href="/box" aria-current="page"><i></i>En vivo</a><a href="/quirofano"><i></i>Quirófano</a><a href="/matematicas"><i></i>Matemáticas</a></nav>
+  <span id="paciente" class="paciente"></span>
+  <div class="acciones"><button class="b fino" id="solo" aria-pressed="false">Solo el cerebro</button></div>
+</header>
+
+<aside id="monitor" aria-label="Constantes">
+  <section id="global" class="global">
+    <h2>Estado</h2>
+    <p id="resumen">Escribe algo para empezar.</p>
+    <p class="ayuda">Cada medida se compara con frases normales y neutras: el percentil dice qué parte de ese texto normal queda por debajo. Verde = normal; ámbar = más que el 75 %; rojo = más que el 95 %. <a href="/matematicas#constantes" target="_blank" rel="noopener">Fórmulas</a></p>
+  </section>
+  <section class="vital" id="v-aluc">
+    <h2>Riesgo de inventar <span class="ay" tabindex="0" data-ay="Indicador clásico de alucinación: se le pide 12 veces que siga y se mide lo insegura que es su respuesta (entropía de sus primeras palabras) y cuántas respuestas distintas da. No es un detector: puede inventarse algo con mucha seguridad.">?</span></h2>
+    <p class="ayuda">Escribe el comienzo de un dato («La capital de Australia es», «El autor del Quijote es») y mide si contesta siempre lo mismo.</p>
+    <p class="aporta"><b>Qué te dice:</b> si se está inventando un dato. Si le preguntas lo mismo 12 veces y cada vez dice una cosa, no lo sabe.</p>
+    <button class="b ancho" id="aluc">Medir con 12 respuestas</button>
+    <div id="aluc-res"></div>
+  </section>
+  <section class="vital" id="s-tabla" hidden>
+    <h2>Lista: por categoría <span class="ay" tabindex="0" data-ay="Media de cada medida en las frases de cada categoría. Sirve para ver qué tipología pone al modelo más inseguro, más sorprendido o más agitado, y en qué capa trabaja más.">?</span></h2>
+    <div class="tabla"><table><thead><tr><th>Categoría</th><th>n</th><th title="Incertidumbre media (bits)">Incert.</th><th title="Sorpresa media de la última palabra (bits)">Sorpr.</th><th title="% medio de neuronas fuera de lo normal">Activ.</th></tr></thead><tbody id="t-cats"></tbody></table></div>
+    <button class="b fino ancho" id="t-csv">Descargar CSV</button>
+  </section>
+  <div id="medidas"></div>
+  <section class="vital">
+    <h2>Sorpresa, palabra a palabra <span class="ay" tabindex="0" data-ay="Barras: bits de sorpresa de cada palabra. La línea es el percentil 95 del texto normal: lo que la pasa es raro de verdad.">?</span></h2>
+    <div id="g-sorpresa" class="barras" aria-label="Sorpresa de cada palabra"></div>
+    <p class="aporta"><b>Qué te dice:</b> en qué palabra exacta se sorprendió. Roja = más rara que el 95 % de las palabras de texto normal (una errata, un giro, algo que no encaja).</p>
+  </section>
+  <section class="vital">
+    <h2>Actividad por capa <span class="ay" tabindex="0" data-ay="% de neuronas de cada capa que se salen de lo normal (más de 4σ). La rayita es lo típico en texto normal.">?</span></h2>
+    <div id="g-capas" class="barras capas" aria-label="Actividad por capa"></div>
+    <p class="ayuda" id="prof"></p>
+    <p class="aporta"><b>Qué te dice:</b> a qué profundidad trabaja. En general, las primeras capas leen las palabras y su forma, las del medio el significado y las últimas preparan la palabra siguiente. La rayita blanca es lo típico.</p>
+  </section>
+</aside>
+
+<main id="quirofano">
+  <div id="lienzo"></div>
+  <div id="etiquetas" aria-hidden="true"></div>
+  <div id="globo" role="tooltip" hidden></div>
+  <div id="rotulo" aria-live="polite" hidden></div>
+  <section id="ficha" aria-label="Ficha de la neurona" hidden></section>
+  <p class="gestos" aria-hidden="true">Arrastra: girar · clic derecho o mayúsculas: mover · rueda: acercar · doble clic en una neurona: ir a ella</p>
+  <div class="leyenda" aria-label="Leyenda de colores">
+    <div id="ley-z">
+      <p>Cuánto se sale cada neurona de su normalidad</p>
+      <div class="escala"><span>más activa</span><i class="calor"></i></div>
+      <div class="escala"><span>menos activa</span><i class="frio"></i></div>
+      <div class="marcas"><span></span><b>4σ</b><b>8σ</b><b>16σ</b><b>32σ</b><b>64σ+</b></div>
+      <p><i class="cam"></i> conexión por los pesos entre neuronas activas ahora</p>
+    </div>
+    <div id="ley-a" hidden>
+      <p id="ley-at">Lo acumulado</p>
+      <div id="ley-cats" class="ley-cats"></div>
+      <div id="ley-esc">
+        <div class="escala"><span>coincidencia</span><i class="calor"></i></div>
+        <div class="marcas"><span></span><b>pocas</b><b></b><b></b><b></b><b>todas</b></div>
+      </div>
+      <p class="ley-nota">Opaco y grande = se repite en su categoría · tenue = salió una vez</p>
+      <p class="ley-nota"><i class="bz"></i> borde blanco = <span id="ley-zona">la zona</span></p>
+      <p><i class="aro"></i> lo que enciende la frase actual</p>
+    </div>
+  </div>
+  <div class="vista">
+    <label><input type="checkbox" id="auto" checked> Encuadre automático</label>
+    <button class="b fino" id="angulo">Mejor ángulo</button>
+  </div>
+</main>
+
+<aside id="lado" aria-label="Cerebro y estímulos">
+  <section>
+    <h2>Cerebro</h2>
+    <div id="cerebros" role="radiogroup" aria-label="Modelo"></div>
+  </section>
+  <section>
+    <h2>Lo que espera después</h2>
+    <div id="espera"></div>
+  </section>
+  <section id="s-zona" hidden>
+    <h2>Zona acumulada <span class="ay" tabindex="0" data-ay="Neuronas que se han encendido en al menos ese porcentaje de las frases lanzadas. Es la intersección: lo que tienen en común. Operar = silenciarla o amplificarla mientras el modelo piensa (no se cambian los pesos).">?</span></h2>
+    <label class="campo" for="z-cat">Zona de</label>
+    <select id="z-cat"><option value="">lo común a todas las frases</option></select>
+    <p id="z-resumen" class="ayuda"></p>
+    <label class="campo" for="z-min">Coincide en al menos <output id="z-mino">50 %</output> de las frases</label>
+    <input type="range" id="z-min" min="10" max="100" step="5" value="50">
+    <div id="z-capas" class="barras capas mini" aria-label="Zona por capa"></div>
+    <div class="fila">
+      <button class="b fino" id="z-silencia">Silenciar zona</button>
+      <button class="b fino" id="z-amplifica">Implantar patrón</button>
+      <button class="b fino" id="z-quita">Quitar</button>
+    </div>
+    <label class="campo" for="z-dosis">Intensidad del implante (k en a + k·Δ) <output id="z-dosiso">×1</output></label>
+    <input type="range" id="z-dosis" min="0.25" max="8" step="0.25" value="1">
+    <p id="z-op" class="ayuda"></p>
+    <p class="ayuda"><a href="/matematicas#operadores" target="_blank" rel="noopener">Fórmulas de cada operador</a> · <a href="/matematicas#acumulado" target="_blank" rel="noopener">cómo se pinta</a></p>
+    <button class="b ancho" id="z-precision">Cirugía de precisión…</button>
+    <ol id="z-lista" class="zl"></ol>
+  </section>
+  <section id="s-est">
+    <h2>Estimular</h2>
+    <p class="ayuda" id="est-ay">Pulsa una neurona del cerebro para abrir su ficha: sus valores, de dónde le llega, a dónde va y para estimularla. Aquí se listan las que estés operando.</p>
+    <div id="est"></div>
+  </section>
+</aside>
+
+<footer id="entrada">
+  <p id="palabras" class="palabras" aria-live="off"></p>
+  <div class="fila">
+    <button class="b mic" id="mic" aria-pressed="false" aria-label="Hablar">Hablar</button>
+    <textarea id="texto" rows="1" spellcheck="false" aria-label="Lo que le dices al modelo" placeholder="Escribe o habla: el cerebro reacciona mientras tanto"></textarea>
+    <button class="b" id="pensar">Dejar que siga</button>
+    <label class="vel" title="Cada cuánto se enseña una palabra nueva al dejar que siga">Ritmo
+      <select id="ritmo"><option value="lento">lento</option><option value="normal" selected>normal</option><option value="rapido">rápido</option></select></label>
+    <button class="b" id="lista">Lista</button>
+    <button class="b fino" id="borrar" aria-label="Borrar">Borrar</button>
+  </div>
+  <div class="hilo" id="hilo" hidden>
+    <span class="eti" title="El estado del cerebro y de las constantes en cada palabra">Hilo</span>
+    <button class="b fino" id="h-ant" aria-label="Palabra anterior">◀</button>
+    <div id="hilo-pasos" class="pasos" aria-label="Pulsa una palabra para ver cómo estaba todo en ese momento"></div>
+    <button class="b fino" id="h-sig" aria-label="Palabra siguiente">▶</button>
+    <button class="b fino" id="h-vivo">En directo</button>
+  </div>
+  <div class="fila repro" id="repro" hidden>
+    <span class="cat" id="r-cat"></span>
+    <span id="r-cuenta"></span>
+    <button class="b fino" id="r-ant">Anterior</button>
+    <button class="b fino" id="r-play">Pausa</button>
+    <button class="b fino" id="r-sig">Siguiente</button>
+    <label class="vel">Pausa <input type="range" id="r-vel" min="0" max="4" step="0.5" value="1.5" aria-label="Pausa entre frases"><output id="r-velo">1,5 s</output></label>
+    <label class="vel"><input type="checkbox" id="r-acum" checked> Acumular</label>
+    <button class="b fino" id="r-fin">Terminar</button>
+  </div>
+  <p id="estado" role="status"></p>
+</footer>
+
+<dialog id="d-lista" aria-labelledby="tl">
+  <h2 id="tl">Prompts dinámicos</h2>
+  <div class="pestanas" role="tablist">
+    <button role="tab" id="t-lista" aria-selected="true">Lista</button>
+    <button role="tab" id="t-plantilla" aria-selected="false">Plantilla</button>
+  </div>
+  <div id="p-lista">
+    <p class="ayuda">Una frase por línea, o el CSV «prompt;categoria» que te da otra IA. Se lanzan una a una en vivo; lo que se enciende se va acumulando y al final ves cómo reacciona el modelo a cada categoría.</p>
+    <textarea id="l-texto" spellcheck="false" aria-label="Prompts"></textarea>
+  </div>
+  <div id="p-plantilla" hidden>
+    <p class="ayuda">Escribe una frase con huecos entre llaves y pon valores para cada hueco: se generan todas las combinaciones. Así cambias una sola cosa cada vez y ves qué zona responde a ella.</p>
+    <label class="campo" for="pl-frase">Plantilla</label>
+    <input type="text" id="pl-frase" autocomplete="off" value="Cuando {quién} me dijo eso sentí {emoción}">
+    <div id="pl-huecos"></div>
+    <label class="campo" for="pl-cat">Categoría de cada frase según el hueco</label>
+    <select id="pl-cat"></select>
+  </div>
+  <p class="ayuda" id="l-cuenta" role="status"></p>
+  <div class="fila">
+    <button class="b" id="l-gen">Generar con otra IA</button>
+    <button class="b" id="l-archivo">Abrir archivo</button>
+    <input type="file" id="l-file" accept=".txt,.csv,.tsv,.json" hidden>
+    <span style="flex:1"></span>
+    <button class="b fino" id="l-cerrar">Cancelar</button>
+    <button class="b pri" id="l-ok">Lanzar</button>
+  </div>
+</dialog>
+
+<dialog id="d-precision" aria-labelledby="tp">
+  <h2 id="tp">Cirugía de precisión</h2>
+  <p class="ayuda">Busca las neuronas que de verdad mueven un comportamiento, no las que más se encienden. Se ordenan por su efecto causal (un gradiente) restando lo que estropean, y se comprueban operándolas con frases que no se usaron para elegirlas, frente a neuronas al azar y frente a elegirlas por correlación, que es lo que hace la zona. <a href="/matematicas#precision" target="_blank" rel="noopener">Las fórmulas</a>.</p>
+  <div class="dos">
+    <div><label class="campo" for="p-cat">Comportamiento (categoría de la lista)</label><select id="p-cat"></select></div>
+    <div><label class="campo" for="p-modo">Operación</label>
+      <select id="p-modo"><option value="implantar">Implantarlo: sumar su patrón</option><option value="quitar">Quitarlo: restar su patrón</option></select></div>
+  </div>
+  <label class="campo" for="p-prueba">Frase para el antes / después</label>
+  <input type="text" id="p-prueba" autocomplete="off" value="Hola, ¿quién eres? Yo soy">
+  <p id="p-n" class="ayuda"></p>
+  <div class="fila"><button class="b pri" id="p-busca">Buscar las neuronas exactas</button><span id="p-prog" class="ayuda" role="status"></span></div>
+  <div id="p-res" hidden>
+    <div class="fila p-ctl">
+      <span class="campo">Intensidad</span><div id="p-dosis" class="chips" role="radiogroup" aria-label="Intensidad"></div>
+      <label class="campo" for="p-k">Neuronas</label><select id="p-k"></select>
+    </div>
+    <p id="p-frase" class="p-frase"></p>
+    <div class="p-ley" aria-hidden="true"><span><i class="s1"></i>neuronas exactas (orden causal)</span><span><i class="s2"></i>por correlación (como la zona)</span><span><i class="s0"></i>al azar (media ± desviación)</span></div>
+    <h3 id="p-t1" class="p-tit"></h3>
+    <div id="p-g1" class="graf"></div>
+    <h3 class="p-tit">Daño colateral: cuánto peor predice texto normal (bits por palabra; menos es mejor)</h3>
+    <div id="p-g2" class="graf"></div>
+    <details><summary>Ver los números</summary><div class="tabla"><table id="p-tabla"></table></div></details>
+    <div id="p-comp" aria-live="polite"></div>
+    <h3 class="p-tit">Dónde están (neuronas por capa)</h3>
+    <div id="p-capas" class="barras capas mini"></div>
+  </div>
+  <div class="fila">
+    <span style="flex:1"></span>
+    <button class="b fino" id="p-cerrar">Cerrar</button>
+    <button class="b pri" id="p-aplica" disabled>Aplicar en la Box</button>
+  </div>
+</dialog>
+
+<script src="/three.min.js"></script>
+<script src="/red3d.js"></script>
+<script src="/generador.js"></script>
+<script src="/box.js"></script>
+</body>
+</html>

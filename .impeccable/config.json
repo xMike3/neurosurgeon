@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "repeated-container-text",
+        "value": "*",
+        "files": [
+          "C:\\Users\\datam\\orca\\projects\\NeuroSurgeon\\matematicas.html"
+        ],
+        "createdAt": "2026-11-26T11:02:03.232Z",
+        "reason": "Claude decided: the repeats are math subscripts in formulas (mu_azar, sigma_azar, pico_n), not redundant messaging"
+      }
+    ]
+  }
+}

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroSurgeon · Inyectar</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+
+<aside class="lado" id="izq" aria-label="Plantilla de prompts">
+  <header class="marca">
+    <h1>NeuroSurgeon</h1>
+    <a href="/">Volver al mapa</a>
+  </header>
+
+  <div class="campo">
+    <label for="modelo">Modelo</label>
+    <select id="modelo"></select>
+    <p class="ayuda" id="disp"></p>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-plan" aria-controls="p-plan" aria-selected="true">Plantilla</button>
+    <button role="tab" id="t-reg" aria-controls="p-reg" aria-selected="false">Registro <span id="nreg"></span></button>
+  </div>
+
+  <section id="p-plan" role="tabpanel" aria-labelledby="t-plan">
+    <div class="fila">
+      <div class="campo crece">
+        <label for="plantilla">Plantilla</label>
+        <select id="plantilla"></select>
+      </div>
+      <button class="b" id="guardar">Guardar</button>
+    </div>
+    <div class="campo">
+      <label for="dominio">Nombre del dominio</label>
+      <input id="dominio" type="text" autocomplete="off" placeholder="p. ej. dentistas">
+    </div>
+    <p class="ayuda">Cada frase lleva un hueco <code>{x}</code>. Rellena tu dominio, una variante por línea.
+      Los controles son la misma frase con otros temas: sirven para descartar lo que se enciende siempre.</p>
+    <div id="facetas"></div>
+    <div class="fila">
+      <button class="b" id="mas-faceta">Añadir faceta</button>
+      <button class="b" id="mas-libre">Añadir frases libres</button>
+    </div>
+    <details class="pruebas">
+      <summary>Frases de prueba (no se acumulan)</summary>
+      <div class="campo"><label for="pr-dentro">Del dominio</label><textarea id="pr-dentro"></textarea></div>
+      <div class="campo"><label for="pr-fuera">De fuera</label><textarea id="pr-fuera"></textarea></div>
+    </details>
+  </section>
+
+  <section id="p-reg" role="tabpanel" aria-labelledby="t-reg" hidden>
+    <p class="ayuda">Desmarca un prompt para sacarlo de la intersección.</p>
+    <ol id="registro"></ol>
+  </section>
+</aside>
+
+<main id="centro">
+  <div id="lienzo"></div>
+  <div id="etiquetas" aria-hidden="true"></div>
+  <div id="globo" role="tooltip" hidden></div>
+
+  <div class="arriba">
+    <div class="leyenda" aria-label="Leyenda">
+      <span class="it"><i class="pto azul"></i>enciende ahora</span>
+      <span class="it"><i class="rampa"></i>coincide poco → mucho (<span id="lmax">máx.</span>)</span>
+      <span class="it"><i class="trazo"></i>camino real entre neuronas</span>
+    </div>
+    <div class="modos">
+      <label><input type="checkbox" id="m-centro" checked> Lo que coincide, al centro</label>
+      <label><input type="checkbox" id="m-solo"> Solo la zona</label>
+      <label><input type="checkbox" id="m-caminos" checked> Caminos</label>
+      <label><input type="checkbox" id="m-girar" checked> Girar</label>
+    </div>
+  </div>
+
+  <div class="mandos">
+    <p id="actual" class="actual"></p>
+    <div class="fila prog">
+      <progress id="barra" max="1" value="0" aria-label="Progreso de la inyección"></progress>
+      <span id="estado" role="status"></span>
+    </div>
+    <div class="fila">
+      <button class="b pri" id="play">Inyectar lista</button>
+      <button class="b" id="paso">Siguiente</button>
+      <button class="b" id="reset">Reiniciar</button>
+      <label class="vel" for="vel">Pausa <input type="range" id="vel" min="0" max="3" step="0.25" value="0.75"><output id="velo" for="vel"></output></label>
+    </div>
+    <form class="fila" id="rapido">
+      <input id="rtxt" type="text" class="crece" autocomplete="off" aria-label="Prompt para inyectar ahora" placeholder="Inyecta un prompt suelto sobre la marcha">
+      <select id="rfac" aria-label="Faceta del prompt suelto"></select>
+      <button class="b" type="submit">Inyectar</button>
+    </form>
+  </div>
+</main>
+
+<aside class="lado" id="der" aria-label="Resultados">
+  <div id="vacio" class="vacio">
+    <p>Aquí saldrá la intersección: cuántas neuronas coinciden, si son más que por azar, qué dominio dicen y por qué caminos se conectan.</p>
+  </div>
+  <div id="res" hidden>
+    <section>
+      <h2>Zona de intersección</h2>
+      <p class="cifra"><b id="zn">0</b> neuronas</p>
+      <p class="ayuda" id="zazar"></p>
+      <div class="fila">
+        <label class="crece" for="umbral">Coincidencia mínima <output id="umbralo" for="umbral"></output>
+          <input type="range" id="umbral" min="0.1" max="1" step="0.05"></label>
+        <button class="b" id="auto">Auto</button>
+      </div>
+      <div id="curva"></div>
+      <div id="avisos"></div>
+    </section>
+    <section>
+      <h2>Dominio que dice la zona</h2>
+      <p class="ayuda">Palabras que empujan esas neuronas hacia la salida del modelo. Sale de los pesos, no de tus frases. Es orientativo.</p>
+      <p id="inferido" class="chips"></p>
+    </section>
+    <section>
+      <h2>¿Reconoce lo que no ha visto?</h2>
+      <p class="ayuda">Se busca la zona ocultando una faceta y se comprueba si reconoce la oculta. 0,5 = azar, 1 = perfecto. Compara con los temas de control.</p>
+      <div id="val"></div>
+    </section>
+    <section>
+      <h2>Probar una frase nueva</h2>
+      <form class="fila" id="probar">
+        <input id="ptxt" type="text" class="crece" autocomplete="off" aria-label="Frase nueva para probar" placeholder="Escribe una frase cualquiera">
+        <button class="b" type="submit">Probar</button>
+      </form>
+      <button class="b ancho" id="bateria">Pasar las frases de prueba de la plantilla</button>
+      <div id="pres"></div>
+    </section>
+    <section>
+      <h2>Caminos <span id="nc"></span></h2>
+      <p class="ayuda">Conexión directa por los pesos, con ambas neuronas encendidas en el mismo token. No incluye los saltos por atención.</p>
+      <ol id="caminos" class="lista"></ol>
+    </section>
+    <section>
+      <h2>Neuronas <span id="nn"></span></h2>
+      <p class="ayuda">Pulsa una para verla en la red. «Léxica» = salta casi siempre con el mismo trozo de palabra.</p>
+      <div class="tabla"><table>
+        <thead><tr><th>Capa · nº</th><th>Coincide</th><th>Salta con</th><th>Empuja a</th></tr></thead>
+        <tbody id="neuronas"></tbody>
+      </table></div>
+    </section>
+    <section class="fila">
+      <button class="b" id="x-csv">Neuronas CSV</button>
+      <button class="b" id="x-json">Todo JSON</button>
+      <button class="b" id="x-png">Imagen PNG</button>
+    </section>
+  </div>
+</aside>
+
+<script src="/three.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

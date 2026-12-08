@@ -1,0 +1,22 @@
+/* Común a todas las salas: la misma cabecera, las mismas pestañas y el mismo sitio en el iPad.
+   La cabecera absorbe la zona de la barra de estado (safe-area) para que nada quede debajo. */
+:root { --cabh: calc(58px + env(safe-area-inset-top)); --menta: #7df0c0; }
+.barra {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; flex-wrap: nowrap;
+  height: var(--cabh); padding: calc(7px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 7px calc(14px + env(safe-area-inset-left));
+  background: #0a0b0e; border-bottom: 1px solid #23272d; position: sticky; top: 0; z-index: 30;
+}
+.barra .logo { display: inline-flex; align-items: center; gap: 9px; color: #eeece8; text-decoration: none; font: 700 16.5px "Segoe UI Variable Text", "Segoe UI", -apple-system, system-ui, sans-serif; letter-spacing: -0.01em; white-space: nowrap; }
+.barra .logo svg { width: 30px; height: 30px; flex: none; display: block; }
+.salas { display: flex; gap: 3px; background: #121418; border: 1px solid #262a31; border-radius: 11px; padding: 3px; }
+.salas a { color: #b8b6b0; text-decoration: none; font: 600 14px "Segoe UI Variable Text", "Segoe UI", -apple-system, system-ui, sans-serif; padding: 0 14px; border-radius: 8px; min-height: 36px; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.salas a:hover { color: #fff; background: #1b1e23; }
+.salas a[aria-current="page"] { color: #07120d; background: var(--menta); }
+.salas a i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .55; }
+.barra .paciente { margin-left: auto; color: #8d8b85; font: 12.5px "Cascadia Mono", "SF Mono", Consolas, ui-monospace, monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.barra .acciones { display: flex; gap: 8px; align-items: center; }
+@media (max-width: 760px) {
+  .barra .logo span { display: none; }
+  .barra .paciente { display: none; }
+  .salas a { padding: 0 10px; font-size: 13.5px; }
+}

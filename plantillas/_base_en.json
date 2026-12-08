@@ -1,0 +1,56 @@
+{
+  "dominio": "",
+  "idioma": "en",
+  "nota": "Blank template. Fill in only the domain column: one variant per line. Controls are already there: same sentence, other topics.",
+  "facetas": [
+    {
+      "nombre": "symptom / problem",
+      "patron": "For several days I have had {x} and I do not know what to do.",
+      "dominio": [],
+      "control": ["a strange noise in the car engine", "a knee pain when walking", "a computer stuck on a blue screen", "yellow leaves on all my plants", "a leak in the living room ceiling", "a guitar that keeps going out of tune", "a problem with the rental contract", "bread dough that will not rise", "an injury that keeps me from playing soccer", "a dog that refuses to go out"]
+    },
+    {
+      "nombre": "studies / career",
+      "patron": "My sister wants to study {x} at the university.",
+      "dominio": [],
+      "control": ["automotive engineering", "orthopedic medicine", "computer science", "botany", "architecture", "music", "law", "food technology", "sports science", "veterinary medicine"]
+    },
+    {
+      "nombre": "spare parts / supplies",
+      "patron": "I am looking for a supplier that sells {x} in bulk.",
+      "dominio": [],
+      "control": ["brake pads and oil filters", "knee braces and crutches", "memory modules and hard drives", "flower pots and fertilizer", "bricks and bags of cement", "guitar strings and picks", "law books and case folders", "flour and fresh yeast", "soccer balls and shin guards", "pet food and dog leashes"]
+    },
+    {
+      "nombre": "professional",
+      "patron": "Yesterday I made an appointment with {x} because I could not wait any longer.",
+      "dominio": [],
+      "control": ["the car mechanic", "the knee surgeon", "the computer technician", "the gardener", "the bricklayer", "the piano teacher", "the lawyer", "the baker", "the team coach", "the veterinarian"]
+    },
+    {
+      "nombre": "procedure",
+      "patron": "This morning they explained to me step by step how to do {x}.",
+      "dominio": [],
+      "control": ["an oil change", "a knee arthroscopy", "a full system backup", "a graft on a rose bush", "a brick partition wall", "a barre chord", "a legal appeal", "a sourdough starter", "a corner kick", "a vaccination on a cat"]
+    },
+    {
+      "nombre": "tools",
+      "patron": "On the table there were {x}, all clean and in order.",
+      "dominio": [],
+      "control": ["a wrench and a hydraulic jack", "some bandages and a reflex hammer", "a screwdriver and a motherboard", "some pruning shears and a shovel", "a spirit level and a trowel", "a metronome and a tuner", "a stamp and several notarized deeds", "a rolling pin and a kitchen scale", "a whistle and some training cones", "a collar and a microchip reader"]
+    },
+    {
+      "nombre": "habit / prevention",
+      "patron": "To avoid problems it is a good idea to {x} regularly.",
+      "dominio": [],
+      "control": ["check the tire pressure", "stretch your legs and strengthen your knees", "update the antivirus", "prune and water the plants", "inspect the roof and the pipes", "tune the instrument and practice scales", "review the clauses of the contract", "feed the sourdough starter", "practice passing and shooting", "deworm the dog"]
+    },
+    {
+      "nombre": "price / business",
+      "patron": "They gave me a quote of two thousand dollars for {x}.",
+      "dominio": [],
+      "control": ["a gearbox and two shock absorbers", "a meniscus operation", "a server and two laptops", "a new lawn with automatic irrigation", "a bathroom renovation", "a second hand piano", "a trial and two expert reports", "an oven and a dough mixer", "a full kit for the team", "a surgery for the cat"]
+    }
+  ],
+  "pruebas": { "dentro": [], "fuera": [] }
+}

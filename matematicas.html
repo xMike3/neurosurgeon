@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0a0b0e">
+<meta name="apple-mobile-web-app-title" content="NeuroSurgeon">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>NeuroSurgeon · Matemáticas</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<style>
+:root { color-scheme: dark; --fondo: #08090b; --panel: #101215; --linea: #23272d; --tinta: #eeece8; --tinta2: #c3c1bb; --tinta3: #8d8b85;
+  --menta: #7df0c0; --ambar: #ffcf8a;
+  --sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, system-ui, sans-serif; --mono: "Cascadia Mono", "SF Mono", Consolas, ui-monospace, monospace; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: calc(var(--cabh, 54px) + 16px); }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font: 16px/1.62 var(--sans); }
+body > .barra { position: sticky; top: 0; }
+.doc { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 40px; max-width: 1180px; margin: 0 auto;
+  padding: 28px calc(20px + env(safe-area-inset-right)) calc(60px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left)); }
+.indice { position: sticky; top: calc(var(--cabh, 54px) + 20px); align-self: start; max-height: calc(100dvh - var(--cabh, 54px) - 40px); overflow-y: auto; }
+.indice p { margin: 0 0 8px; font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--tinta3); font-weight: 700; }
+.indice ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 14px; }
+.indice a { color: var(--tinta2); text-decoration: none; }
+.indice a:hover { color: var(--tinta); text-decoration: underline; }
+article { max-width: 800px; }
+h1 { font-size: 34px; letter-spacing: -.02em; margin: 0 0 8px; line-height: 1.15; }
+.lead { color: var(--tinta2); font-size: 17px; margin: 0 0 18px; }
+h2 { font-size: 23px; margin: 46px 0 10px; letter-spacing: -.01em; scroll-margin-top: calc(var(--cabh, 54px) + 16px); }
+h2 small { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--menta); font-weight: 700; margin-bottom: 2px; }
+h3 { font-size: 17px; margin: 22px 0 6px; }
+p, li { color: var(--tinta2); }
+p { margin: 8px 0; }
+b, strong { color: var(--tinta); }
+.f { background: linear-gradient(180deg, #0f1418, #0d1013); border: 1px solid #26302f; border-radius: 10px; padding: 12px 16px; margin: 12px 0; overflow-x: auto; }
+.f math { font-size: 1.18em; }
+.f .donde { display: block; margin-top: 8px; font-size: 13.5px; color: var(--tinta3); }
+math { font-size: 1.06em; }
+.codigo { font: 13px var(--mono); color: var(--tinta3); background: #13161a; border: 1px solid var(--linea); border-radius: 6px; padding: 1px 7px; white-space: nowrap; }
+.nota { border: 1px solid #5a4523; background: #1a140b; border-radius: 10px; padding: 10px 14px; margin: 12px 0; font-size: 14.5px; color: #f3dcb3; }
+.nota b { color: var(--ambar); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; margin: 10px 0; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+th { color: var(--tinta3); font-weight: 600; font-size: 13px; }
+td:first-child { color: var(--tinta); white-space: nowrap; }
+.chip { display: inline-block; font: 12.5px var(--mono); padding: 1px 7px; border-radius: 999px; background: #1b1f24; color: var(--tinta); }
+.escala { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 10px 0 4px; }
+.escala span { height: 14px; border-radius: 4px; }
+.escala-n { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; font: 12px var(--mono); color: var(--tinta3); text-align: center; }
+@media (max-width: 900px) { .doc { grid-template-columns: 1fr; gap: 10px; } .indice { position: static; max-height: none; } }
+</style>
+<link rel="stylesheet" href="/comun.css">
+</head>
+<body>
+<header class="cab barra">
+  <a class="logo" href="/" aria-label="NeuroSurgeon: inicio"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#0e1217"/><g fill="none" stroke="#3d4955" stroke-width="1.1" stroke-dasharray="1.1 1.7"><ellipse cx="6.5" cy="15" rx="2.3" ry="9.5"/><ellipse cx="12.2" cy="15" rx="2.3" ry="9.5"/><ellipse cx="17.8" cy="15" rx="2.3" ry="9.5"/><ellipse cx="23.5" cy="15" rx="2.3" ry="9.5"/></g><path d="M6.5 19.5L12.2 10.5L17.8 17L23.5 9" fill="none" stroke="#ff9a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="19.5" r="1.8" fill="#c2367f"/><circle cx="12.2" cy="10.5" r="1.8" fill="#f0603a"/><circle cx="17.8" cy="17" r="1.8" fill="#ffb347"/><circle cx="23.5" cy="9" r="2.2" fill="#fff4cf"/></svg><span>NeuroSurgeon</span></a>
+  <nav class="salas" aria-label="Salas"><a href="/box"><i></i>En vivo</a><a href="/quirofano"><i></i>Quirófano</a><a href="/matematicas" aria-current="page"><i></i>Matemáticas</a></nav>
+  <span class="paciente">cada número, cada color, cada operación</span>
+</header>
+
+<div class="doc">
+<nav class="indice" aria-label="Índice">
+  <p>Índice</p>
+  <ol start="0">
+    <li><a href="#notacion">Notación</a></li>
+    <li><a href="#neurona">Qué es una neurona</a></li>
+    <li><a href="#normal">Su normalidad: z</a></li>
+    <li><a href="#color">La escala de color</a></li>
+    <li><a href="#enciende">Qué se enciende</a></li>
+    <li><a href="#constantes">Las constantes</a></li>
+    <li><a href="#inventar">Riesgo de inventar</a></li>
+    <li><a href="#caminos">Caminos</a></li>
+    <li><a href="#ficha">Ficha: de dónde viene</a></li>
+    <li><a href="#acumulado">Listas: lo acumulado</a></li>
+    <li><a href="#zonas">Zonas: común y propia</a></li>
+    <li><a href="#operadores">Los operadores</a></li>
+    <li><a href="#precision">Cirugía de precisión</a></li>
+    <li><a href="#mapas">Quirófano: mapas</a></li>
+    <li><a href="#masivo">Quirófano: mapeo masivo</a></li>
+    <li><a href="#limites">Lo que no se ve</a></li>
+  </ol>
+</nav>
+
+<article>
+<h1>Matemáticas de NeuroSurgeon</h1>
+<p class="lead">Todo lo que ves sale de estas fórmulas. Nada es decorativo: cada número y cada color se puede recalcular a mano con lo que hay aquí. Al lado de cada una está el sitio del código donde se calcula.</p>
+<p>Los pesos del modelo <b>no se modifican nunca</b>. Lo que se mide y lo que se opera son las activaciones, mientras el modelo calcula; al terminar, todo vuelve a como estaba.</p>
+
+<h2 id="notacion"><small>0</small>Notación</h2>
+<table>
+  <tr><th>Símbolo</th><th>Qué es</th></tr>
+  <tr><td><math><mi>ℓ</mi></math>, <math><mi>L</mi></math></td><td>capa (de 0 a <math><mi>L</mi><mo>−</mo><mn>1</mn></math>). En Qwen2.5 0.5B, <math><mi>L</mi><mo>=</mo><mn>24</mn></math>.</td></tr>
+  <tr><td><math><mi>i</mi></math>, <math><mi>d</mi></math></td><td>neurona dentro de su capa (de 0 a <math><mi>d</mi><mo>−</mo><mn>1</mn></math>). En Qwen, <math><mi>d</mi><mo>=</mo><mn>4864</mn></math>.</td></tr>
+  <tr><td><math><mi>n</mi><mo>=</mo><mi>ℓ</mi><mi>d</mi><mo>+</mo><mi>i</mi></math></td><td>índice global de la neurona. Hay <math><mi>N</mi><mo>=</mo><mi>L</mi><mi>d</mi><mo>=</mo><mn>116.736</mn></math>.</td></tr>
+  <tr><td><math><mi>t</mi></math>, <math><mi>T</mi></math></td><td>posición de la palabra (token) en la frase: <math><mi>t</mi><mo>=</mo><mn>0</mn></math> es el token de inicio que se añade siempre; las palabras reales son <math><mi>t</mi><mo>=</mo><mn>1</mn><mo>…</mo><mi>T</mi></math>.</td></tr>
+  <tr><td><math><mi>s</mi></math>, <math><mi>S</mi></math></td><td>una frase y el número de frases de una lista.</td></tr>
+  <tr><td><math><mi>p</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo></math></td><td>probabilidad que da el modelo a la palabra <math><mi>w</mi></math> como siguiente (softmax de los logits).</td></tr>
+  <tr><td><math><msub><mi mathvariant="bold">w</mi><mtext>out</mtext></msub><mo>,</mo><msub><mi mathvariant="bold">w</mi><mtext>in</mtext></msub></math></td><td>los vectores de pesos con que la neurona escribe en el flujo residual (salida) y lee de él (entrada).</td></tr>
+</table>
+
+<h2 id="neurona"><small>1</small>Qué es una neurona aquí</h2>
+<p>Es una unidad oculta del MLP de cada bloque: lo que entra a la proyección de salida (<span class="codigo">down_proj</span> en Qwen, <span class="codigo">c_proj</span> en GPT-2). Se lee con un gancho justo antes de esa proyección.</p>
+<div class="f">
+<math display="block"><mtext>Qwen (SwiGLU):</mtext><mspace width="0.6em"/><msub><mi>a</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>SiLU</mi><mo stretchy="false">(</mo><msub><mi mathvariant="bold">g</mi><mi>i</mi></msub><mo>·</mo><mover><mi mathvariant="bold">x</mi><mo>^</mo></mover><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>·</mo><mo stretchy="false">(</mo><msub><mi mathvariant="bold">u</mi><mi>i</mi></msub><mo>·</mo><mover><mi mathvariant="bold">x</mi><mo>^</mo></mover><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></math>
+<math display="block"><mtext>GPT-2:</mtext><mspace width="0.6em"/><msub><mi>a</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>GELU</mi><mo stretchy="false">(</mo><msub><mi mathvariant="bold">w</mi><mi>i</mi></msub><mo>·</mo><mover><mi mathvariant="bold">x</mi><mo>^</mo></mover><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false">)</mo></math>
+<span class="donde">x̂: el flujo residual normalizado que entra al MLP. <span class="codigo">motor.py · Modelo</span></span>
+</div>
+<p>Lo que la neurona aporta al resto del modelo es <math><msub><mi>a</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mspace width="0.2em"/><msub><mi mathvariant="bold">w</mi><mrow><mtext>out</mtext><mo>,</mo><mi>n</mi></mrow></msub></math>: un vector que se suma al flujo residual. Por eso operar una neurona es cambiar ese número.</p>
+
+<h2 id="normal"><small>2</small>Su normalidad: la z de cada neurona</h2>
+<p>Cada neurona tiene su propio rango normal. Se mide en frases neutras (las de fondo de los mapas y 30 en inglés), en todas sus palabras reales <math><mi>t</mi><mo>≥</mo><mn>1</mn></math>; <math><mi mathvariant="script">T</mi></math> es ese conjunto de palabras.</p>
+<div class="f">
+<math display="block"><msub><mi>μ</mi><mi>n</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mo>|</mo><mi mathvariant="script">T</mi><mo>|</mo></mrow></mfrac><munder><mo>∑</mo><mrow><mi>t</mi><mo>∈</mo><mi mathvariant="script">T</mi></mrow></munder><msub><mi>a</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mspace width="2em"/><msub><mi>σ</mi><mi>n</mi></msub><mo>=</mo><mi>max</mi><mrow><mo stretchy="false">(</mo><msqrt><mrow><mfrac><mn>1</mn><mrow><mo>|</mo><mi mathvariant="script">T</mi><mo>|</mo></mrow></mfrac><munder><mo>∑</mo><mi>t</mi></munder><msubsup><mi>a</mi><mi>n</mi><mn>2</mn></msubsup><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>−</mo><msubsup><mi>μ</mi><mi>n</mi><mn>2</mn></msubsup></mrow></msqrt><mo>,</mo><mspace width="0.3em"/><mfrac><mn>1</mn><mn>4</mn></mfrac><mspace width="0.1em"/><msub><mi>mediana</mi><mtext>capa</mtext></msub><mi>σ</mi><mo stretchy="false">)</mo></mrow></math>
+<math display="block"><msub><mi>z</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><msub><mi>a</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>−</mo><msub><mi>μ</mi><mi>n</mi></msub></mrow><msub><mi>σ</mi><mi>n</mi></msub></mfrac><mspace width="2em"/><mtext>«fuera de lo normal» si </mtext><mo>|</mo><msub><mi>z</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>|</mo><mo>&gt;</mo><mn>4</mn></math>
+<span class="donde">El suelo de σ evita dividir por casi cero en neuronas casi constantes. <span class="codigo">vivo.py · Vivo._linea, z_de</span></span>
+</div>
+<p>Como cada neurona se compara consigo misma, un <math><mi>z</mi><mo>=</mo><mn>8</mn></math> es igual de raro en cualquier capa. Positivo: más activa de lo normal; negativo: menos.</p>
+<div class="nota"><b>Supuesto.</b> El umbral 4 no se lee como probabilidad: las activaciones no son normales (tienen colas pesadas). Con una normal, <math><mi>P</mi><mo stretchy="false">(</mo><mo>|</mo><mi>z</mi><mo>|</mo><mo>&gt;</mo><mn>4</mn><mo stretchy="false">)</mo><mo>≈</mo><mn>6</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup></math>; en la realidad se sale más. Por eso la «actividad fuera de lo normal» siempre se compara con su percentil en texto neutro (sección 5).</div>
+
+<h2 id="color"><small>3</small>La escala de color</h2>
+<div class="f">
+<math display="block"><mi>s</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mi>min</mi><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mspace width="0.2em"/><mi>max</mi><mrow><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mspace width="0.2em"/><mfrac><mrow><msub><mi>log</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mo>|</mo><mi>z</mi><mo>|</mo><mo>/</mo><mn>4</mn><mo stretchy="false">)</mo></mrow><mn>4</mn></mfrac><mo stretchy="false">)</mo></mrow><mo stretchy="false">)</mo></mrow></math>
+<span class="donde">Logarítmica: cada salto de color es el doble de desviaciones. Cálidos si <math><mi>z</mi><mo>&gt;</mo><mn>0</mn></math>, fríos si <math><mi>z</mi><mo>&lt;</mo><mn>0</mn></math>. <span class="codigo">red3d.js · escala</span></span>
+<div class="escala" aria-hidden="true"><span style="background:#6b29a8"></span><span style="background:#db3380"></span><span style="background:#ff6b38"></span><span style="background:#ffb33d"></span><span style="background:#fff7d6"></span></div>
+<div class="escala-n"><span>4σ · s=0</span><span>8σ · 0,25</span><span>16σ · 0,5</span><span>32σ · 0,75</span><span>≥64σ · 1</span></div>
+</div>
+<p>Tamaño y brillo del punto crecen con <math><mi>s</mi></math>. Se dibujan como mucho las 2.500 neuronas con mayor <math><mo>|</mo><mi>z</mi><mo>|</mo></math>.</p>
+
+<h2 id="enciende"><small>4</small>Qué se enciende</h2>
+<h3>En directo: la última palabra</h3>
+<p>Lo que ves en el cerebro mientras escribes es <math><msub><mi>z</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></math>: el estado en la última palabra, que es el que decide la siguiente.</p>
+<h3>En la frase entera: el pico</h3>
+<div class="f">
+<math display="block"><msubsup><mi>t</mi><mi>n</mi><mo>*</mo></msubsup><mo>=</mo><munder><mrow><mi>arg</mi><mspace width="0.2em"/><mi>max</mi></mrow><mrow><mi>t</mi><mo>≥</mo><mn>2</mn></mrow></munder><mo>|</mo><msub><mi>z</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>|</mo><mspace width="2em"/><msub><mover><mi>z</mi><mo>^</mo></mover><mi>n</mi></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>z</mi><mi>n</mi></msub><mo stretchy="false">(</mo><msubsup><mi>t</mi><mi>n</mi><mo>*</mo></msubsup><mo stretchy="false">)</mo><mspace width="2em"/><mtext>encendida en </mtext><mi>s</mi><mo>⇔</mo><mo>|</mo><msub><mover><mi>z</mi><mo>^</mo></mover><mi>n</mi></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>|</mo><mo>&gt;</mo><mn>4</mn></math>
+<span class="donde">Se salta la primera palabra real: en estos modelos tiene activaciones extremas sea cual sea el texto. <span class="codigo">vivo.py · analiza (frase_ids)</span></span>
+</div>
+
+<h2 id="constantes"><small>5</small>Las constantes y su percentil</h2>
+<div class="f">
+<math display="block"><mi>H</mi><mo>=</mo><mo>−</mo><munder><mo>∑</mo><mi>w</mi></munder><mi>p</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo><msub><mi>log</mi><mn>2</mn></msub><mi>p</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo><mspace width="1.4em"/><mtext>confianza</mtext><mo>=</mo><munder><mi>max</mi><mi>w</mi></munder><mi>p</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo></math>
+<math display="block"><mtext>sorpresa de la palabra </mtext><mi>w</mi><mo>=</mo><munder><mo>∑</mo><mrow><mi>t</mi><mo>∈</mo><mi>w</mi></mrow></munder><mo>−</mo><msub><mi>log</mi><mn>2</mn></msub><mi>p</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>x</mi><mrow><mo>&lt;</mo><mi>t</mi></mrow></msub><mo stretchy="false">)</mo><mspace width="1.4em"/><mtext>perplejidad</mtext><mo>=</mo><msup><mn>2</mn><mrow><mfrac><mn>1</mn><mi>T</mi></mfrac><msubsup><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></msubsup><mo>−</mo><msub><mi>log</mi><mn>2</mn></msub><mi>p</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>x</mi><mrow><mo>&lt;</mo><mi>t</mi></mrow></msub><mo stretchy="false">)</mo></mrow></msup></math>
+<math display="block"><mtext>actividad fuera de lo normal</mtext><mo>=</mo><mfrac><mn>100</mn><mi>N</mi></mfrac><munder><mo>∑</mo><mi>n</mi></munder><mn mathvariant="bold">1</mn><mo>[</mo><mo>|</mo><msub><mi>z</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>|</mo><mo>&gt;</mo><mn>4</mn><mo>]</mo><mspace width="1.4em"/><mi>P</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo>=</mo><mn>100</mn><mo>·</mo><mfrac><mrow><mo>#</mo><mo>{</mo><mi>r</mi><mo>∈</mo><mi>R</mi><mo>:</mo><mi>r</mi><mo>≤</mo><mi>v</mi><mo>}</mo></mrow><mrow><mo>|</mo><mi>R</mi><mo>|</mo></mrow></mfrac></math>
+<span class="donde"><math><mi>R</mi></math>: los mismos valores medidos en todas las palabras de las frases neutras. <span class="codigo">vivo.py · _medidas, pct</span> · <span class="codigo">box.js · nivel</span></span>
+</div>
+<table>
+  <tr><th>Medida</th><th>Unidad</th><th>Semáforo</th></tr>
+  <tr><td>Incertidumbre <math><mi>H</mi></math></td><td>bits; <math><msup><mn>2</mn><mi>H</mi></msup></math> ≈ entre cuántas palabras duda</td><td>normal hasta p75 · inusual hasta p95 · muy inusual por encima</td></tr>
+  <tr><td>Confianza</td><td>%</td><td>al revés: lo raro es que sea baja (inusual por debajo de p25, muy inusual por debajo de p5)</td></tr>
+  <tr><td>Sorpresa</td><td>bits; <math><mn>10</mn></math> bits = 1 entre 1.024</td><td>como la incertidumbre</td></tr>
+  <tr><td>Perplejidad</td><td>«opciones por palabra»</td><td>como la incertidumbre</td></tr>
+  <tr><td>Actividad fuera de lo normal</td><td>% de neuronas</td><td>como la incertidumbre</td></tr>
+</table>
+
+<h2 id="inventar"><small>6</small>Riesgo de inventar</h2>
+<p>Autoconsistencia (como SelfCheckGPT): se le pide 12 veces que siga (temperatura 1, top-p 0,95, 10 palabras) y se mira si dice lo mismo.</p>
+<div class="f">
+<math display="block"><mi>c</mi><mo>=</mo><munder><mi>max</mi><mi>w</mi></munder><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mn>12</mn></munderover><mn mathvariant="bold">1</mn><mo>[</mo><mi>w</mi><mo>∈</mo><msub><mi>C</mi><mi>j</mi></msub><mo>]</mo></math>
+<span class="donde"><math><msub><mi>C</mi><mi>j</mi></msub></math>: palabras con contenido de la respuesta <math><mi>j</mi></math> (4 letras o más, o números; sin palabras vacías, genéricas ni las de tu frase). <span class="codigo">vivo.py · _respuestas</span></span>
+</div>
+<p>Por consenso: riesgo bajo si <math><mi>c</mi><mo>/</mo><mn>12</mn><mo>≥</mo><mn>0,6</mn></math>, medio si <math><mo>≥</mo><mn>0,35</mn></math>, alto si menos. Por duda: la entropía media de sus 4 primeras palabras favoritas, con su percentil (medio por encima de p75, alto por encima de p95). Se muestra el peor de los dos.</p>
+<div class="nota"><b>Supuesto.</b> Es un indicador, no un detector: mide si se contradice, no si es verdad. Puede repetir siempre lo mismo y estar mal.</div>
+
+<h2 id="caminos"><small>7</small>Caminos entre neuronas</h2>
+<p>Para las 30 neuronas más encendidas de cada capa (con <math><mo>|</mo><mi>z</mi><mo>|</mo><mo>&gt;</mo><mn>4</mn></math> en la última palabra), y pares de capas <math><mi>ℓ</mi><mo>→</mo><mi>ℓ</mi><mo>+</mo><mn>1</mn></math> o <math><mi>ℓ</mi><mo>+</mo><mn>2</mn></math>:</p>
+<div class="f">
+<math display="block"><msub><mi>ζ</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>cos</mi><mo stretchy="false">(</mo><mi>sign</mi><mo stretchy="false">(</mo><msub><mi>z</mi><mi>a</mi></msub><mo stretchy="false">)</mo><mspace width="0.15em"/><msub><mi mathvariant="bold">w</mi><mrow><mtext>out</mtext><mo>,</mo><mi>a</mi></mrow></msub><mo>,</mo><mspace width="0.2em"/><msub><mi mathvariant="bold">w</mi><mrow><mtext>in</mtext><mo>,</mo><mi>b</mi></mrow></msub><mo stretchy="false">)</mo><mo>−</mo><msub><mi>μ</mi><mtext>azar</mtext></msub></mrow><msub><mi>σ</mi><mtext>azar</mtext></msub></mfrac><mo>·</mo><mi>sign</mi><mo stretchy="false">(</mo><msub><mi>z</mi><mi>b</mi></msub><mo stretchy="false">)</mo><mspace width="2em"/><mtext>se dibuja si </mtext><msub><mi>ζ</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>&gt;</mo><mn>3</mn></math>
+<span class="donde"><math><msub><mi>μ</mi><mtext>azar</mtext></msub><mo>,</mo><msub><mi>σ</mi><mtext>azar</mtext></msub></math>: media y desviación del mismo coseno entre 600 × 600 pares al azar de esas dos capas. Grosor <math><mo>∝</mo><mi>ζ</mi><mo>·</mo><mi>min</mi><mo stretchy="false">(</mo><mo>|</mo><msub><mi>z</mi><mi>a</mi></msub><mo>|</mo><mo>,</mo><mn>20</mn><mo stretchy="false">)</mo><mo>/</mo><mn>20</mn></math>; como mucho 140. <span class="codigo">vivo.py · _caminos · motor.py · azar_pesos</span></span>
+</div>
+
+<h2 id="ficha"><small>8</small>Ficha de neurona: de dónde le llega y a dónde va</h2>
+<p>En la palabra <math><msup><mi>t</mi><mo>*</mo></msup></math> donde la neurona <math><mi>n</mi></math> más se sale de lo normal, cada neurona activa <math><mi>m</mi></math> de una capa anterior le escribe por el camino directo:</p>
+<div class="f">
+<math display="block"><msub><mi>c</mi><mrow><mi>m</mi><mo>→</mo><mi>n</mi></mrow></msub><mo>=</mo><msub><mi>a</mi><mi>m</mi></msub><mo stretchy="false">(</mo><msup><mi>t</mi><mo>*</mo></msup><mo stretchy="false">)</mo><mspace width="0.2em"/><mo stretchy="false">(</mo><msub><mi mathvariant="bold">w</mi><mrow><mtext>out</mtext><mo>,</mo><mi>m</mi></mrow></msub><mo>·</mo><msub><mi mathvariant="bold">w</mi><mrow><mtext>in</mtext><mo>,</mo><mi>n</mi></mrow></msub><mo stretchy="false">)</mo><mspace width="2em"/><msub><mtext>parte</mtext><mi>m</mi></msub><mo>=</mo><mfrac><mrow><mo>|</mo><msub><mi>c</mi><mrow><mi>m</mi><mo>→</mo><mi>n</mi></mrow></msub><mo>|</mo></mrow><mrow><msub><mo>∑</mo><msup><mi>m</mi><mo>′</mo></msup></msub><mo>|</mo><msub><mi>c</mi><mrow><msup><mi>m</mi><mo>′</mo></msup><mo>→</mo><mi>n</mi></mrow></msub><mo>|</mo></mrow></mfrac></math>
+<span class="donde">Signo + la excita, − la frena. Lo que sale es igual con <math><mi>n</mi></math> como emisora: <math><msub><mi>a</mi><mi>n</mi></msub><mo stretchy="false">(</mo><msup><mi>t</mi><mo>*</mo></msup><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi mathvariant="bold">w</mi><mrow><mtext>out</mtext><mo>,</mo><mi>n</mi></mrow></msub><mo>·</mo><msub><mi mathvariant="bold">w</mi><mrow><mtext>in</mtext><mo>,</mo><mi>m</mi></mrow></msub><mo stretchy="false">)</mo></math>. <span class="codigo">vivo.py · neurona</span></span>
+</div>
+<p><b>Palabras que empuja:</b> <math><msub><mi mathvariant="bold">w</mi><mtext>out</mtext></msub></math> centrado, por la ganancia de la normalización final y por la matriz de salida; se estandariza entre palabras y se muestran las más altas (empuja) y las más bajas (frena). <span class="codigo">motor.py · logits_de</span></p>
+<div class="nota"><b>Supuesto.</b> Es la parte lineal y directa: no incluye las normalizaciones intermedias ni la atención, que también trae información desde otras palabras. Sirve para ordenar, no es la explicación completa.</div>
+
+<h2 id="acumulado"><small>9</small>Listas: cómo se pinta lo acumulado</h2>
+<p>Con una lista de <math><mi>S</mi></math> frases y categorías <math><mi>k</mi></math> de <math><msub><mi>N</mi><mi>k</mi></msub></math> frases (las previstas, aunque aún no hayan pasado):</p>
+<div class="f">
+<math display="block"><msub><mi>c</mi><mrow><mi>n</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>s</mi><mo>∈</mo><mi>k</mi></mrow></munder><mn mathvariant="bold">1</mn><mo>[</mo><mo>|</mo><msub><mover><mi>z</mi><mo>^</mo></mover><mi>n</mi></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>|</mo><mo>&gt;</mo><mn>4</mn><mo>]</mo><mspace width="1.6em"/><msub><mi>r</mi><mrow><mi>n</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>c</mi><mrow><mi>n</mi><mo>,</mo><mi>k</mi></mrow></msub><msub><mi>N</mi><mi>k</mi></msub></mfrac><mspace width="1.6em"/><msub><mi>ρ</mi><mi>n</mi></msub><mo>=</mo><munder><mi>max</mi><mi>k</mi></munder><msub><mi>r</mi><mrow><mi>n</mi><mo>,</mo><mi>k</mi></mrow></msub></math>
+<math display="block"><mtext>opacidad</mtext><mo>=</mo><mn>0,025</mn><mo>+</mo><mn>0,975</mn><mspace width="0.15em"/><msup><mrow><mi>S</mi><mo stretchy="false">(</mo><msub><mi>ρ</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow><mn>1,1</mn></msup><mspace width="1.6em"/><mi>S</mi><mo stretchy="false">(</mo><mi>ρ</mi><mo stretchy="false">)</mo><mo>=</mo><mtext>smoothstep</mtext><mo stretchy="false">(</mo><mn>0,1</mn><mo>;</mo><mspace width="0.1em"/><mn>1</mn><mo>;</mo><mspace width="0.1em"/><mi>ρ</mi><mo stretchy="false">)</mo></math>
+<span class="donde"><math><mi>ρ</mi></math> es la <b>constancia</b>: en qué parte de las frases de su categoría se enciende. Lo que sale una sola vez (<math><mi>ρ</mi><mo>≤</mo><mn>0,1</mn></math>) queda casi invisible; lo que sale siempre, opaco. Cada frase suma <math><mn>1</mn><mo>/</mo><msub><mi>N</mi><mi>k</mi></msub></math>: por eso el cerebro se va pintando. <span class="codigo">box.js · pintaZona · red3d.js</span></span>
+</div>
+<h3>El color: categoría o común</h3>
+<div class="f">
+<math display="block"><msub><mi mathvariant="bold">m</mi><mi>n</mi></msub><mo>=</mo><mfrac><mrow><msub><mo>∑</mo><mi>k</mi></msub><msub><mi>r</mi><mrow><mi>n</mi><mo>,</mo><mi>k</mi></mrow></msub><mspace width="0.1em"/><msub><mtext mathvariant="bold">color</mtext><mi>k</mi></msub></mrow><mrow><msub><mo>∑</mo><mi>k</mi></msub><msub><mi>r</mi><mrow><mi>n</mi><mo>,</mo><mi>k</mi></mrow></msub></mrow></mfrac><mspace width="1.6em"/><msub><mi>κ</mi><mi>n</mi></msub><mo>=</mo><mn>0,2</mn><mo>+</mo><mn>0,8</mn><mspace width="0.15em"/><mfrac><mrow><msub><mi>r</mi><mrow><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msub><mo>−</mo><msub><mi>r</mi><mrow><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></msub></mrow><msub><mi>r</mi><mrow><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msub></mfrac><mspace width="1.6em"/><mtext>color</mtext><mo>=</mo><mtext mathvariant="bold">blanco</mtext><mo>+</mo><msub><mi>κ</mi><mi>n</mi></msub><mo stretchy="false">(</mo><msub><mi mathvariant="bold">m</mi><mi>n</mi></msub><mo>−</mo><mtext mathvariant="bold">blanco</mtext><mo stretchy="false">)</mo></math>
+<span class="donde"><math><msub><mi>r</mi><mrow><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msub><mo>,</mo><msub><mi>r</mi><mrow><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></msub></math>: las dos constancias más altas de esa neurona. Si solo la enciende una categoría, <math><mi>κ</mi><mo>=</mo><mn>1</mn></math> y lleva su color puro; si la encienden dos por igual, <math><mi>κ</mi><mo>=</mo><mn>0,2</mn></math> y casi blanca.</span>
+</div>
+
+<h2 id="zonas"><small>10</small>Zonas: lo común y lo propio</h2>
+<div class="f">
+<math display="block"><mtext>común: </mtext><mfrac><msub><mi>c</mi><mi>n</mi></msub><mi>S</mi></mfrac><mo>≥</mo><mi>u</mi><mspace width="2.4em"/><mtext>propia de </mtext><mi>k</mi><mo>:</mo><mspace width="0.4em"/><msub><mi>r</mi><mrow><mi>n</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>≥</mo><mi>u</mi><mspace width="0.6em"/><mo>∧</mo><mspace width="0.6em"/><msub><mi>r</mi><mrow><mi>n</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>−</mo><mfrac><mrow><msub><mi>c</mi><mi>n</mi></msub><mo>−</mo><msub><mi>c</mi><mrow><mi>n</mi><mo>,</mo><mi>k</mi></mrow></msub></mrow><mrow><mi>S</mi><mo>−</mo><msub><mi>N</mi><mi>k</mi></msub></mrow></mfrac><mo>≥</mo><mn>0,30</mn></math>
+<span class="donde"><math><mi>u</mi></math>: el deslizador «coincide en al menos». Aquí <math><msub><mi>N</mi><mi>k</mi></msub></math> son las frases ya medidas. <span class="codigo">box.js · pintaZona (CONTRASTE = 0,3)</span></span>
+</div>
+<div class="nota"><b>Por qué «lo propio».</b> Con una plantilla, «lo común» es sobre todo la forma de la frase (capas 0–2). Para un tema o una emoción hay que restar lo que se enciende en las demás frases.</div>
+
+<h2 id="operadores"><small>11</small>Los operadores: qué hace cada botón</h2>
+<p>Todos actúan solo durante el cálculo, en todas las palabras reales <math><mi>t</mi><mo>≥</mo><mn>1</mn></math>. El token de inicio (<math><mi>t</mi><mo>=</mo><mn>0</mn></math>) no se toca nunca: el modelo lo usa como ancla de la atención y tocarlo estropea todo sin relación con lo que se estudia.</p>
+<div class="f">
+<math display="block"><mtext>Estimular:</mtext><mspace width="0.6em"/><msubsup><mi>a</mi><mi>n</mi><mo>′</mo></msubsup><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>a</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>+</mo><mi>k</mi><mspace width="0.1em"/><msub><mi>σ</mi><mi>n</mi></msub></math>
+<math display="block"><mtext>Silenciar / apagar:</mtext><mspace width="0.6em"/><msubsup><mi>a</mi><mi>n</mi><mo>′</mo></msubsup><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>μ</mi><mi>n</mi></msub></math>
+<math display="block"><mtext>Implantar / quitar un patrón:</mtext><mspace width="0.6em"/><msubsup><mi>a</mi><mi>n</mi><mo>′</mo></msubsup><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>a</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>±</mo><mi>k</mi><mspace width="0.1em"/><msub><mi>Δ</mi><mi>n</mi></msub></math>
+<math display="block"><msub><mi>Δ</mi><mi>n</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mo>|</mo><mi>A</mi><mo>|</mo></mrow></mfrac><munder><mo>∑</mo><mrow><mi>s</mi><mo>∈</mo><mi>A</mi></mrow></munder><msub><mover><mi>a</mi><mo>¯</mo></mover><mi>n</mi></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>−</mo><mfrac><mn>1</mn><mrow><mo>|</mo><mi>B</mi><mo>|</mo></mrow></mfrac><munder><mo>∑</mo><mrow><mi>s</mi><mo>∈</mo><mi>B</mi></mrow></munder><msub><mover><mi>a</mi><mo>¯</mo></mover><mi>n</mi></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mspace width="2em"/><msub><mover><mi>a</mi><mo>¯</mo></mover><mi>n</mi></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><msub><mi>T</mi><mi>s</mi></msub></mfrac><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>T</mi><mi>s</mi></msub></munderover><msub><mi>a</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></math>
+<span class="donde"><math><mi>A</mi></math>: frases con el comportamiento (la categoría); <math><mi>B</mi></math>: las demás. En «lo común» no hay <math><mi>B</mi></math> y se resta <math><msub><mi>μ</mi><mi>n</mi></msub></math>. Es <b>el mismo operador</b> en la zona y en la cirugía de precisión; solo cambia qué neuronas se operan. <span class="codigo">vivo.py · _ganchos · precision.py · _suma, patron · mapa.py · nll</span></span>
+</div>
+<h3>Cuánto cambia la predicción</h3>
+<div class="f">
+<math display="block"><msub><mi>D</mi><mtext>KL</mtext></msub><mo stretchy="false">(</mo><msup><mi>p</mi><mo>′</mo></msup><mo>‖</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mi>w</mi></munder><msup><mi>p</mi><mo>′</mo></msup><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo><mspace width="0.15em"/><msub><mi>log</mi><mn>2</mn></msub><mfrac><mrow><msup><mi>p</mi><mo>′</mo></msup><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo></mrow><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo></mrow></mfrac><mspace width="1.4em"/><mtext>(bits, en la última palabra)</mtext></math>
+<span class="donde"><math><msup><mi>p</mi><mo>′</mo></msup></math>: operado; <math><mi>p</mi></math>: sin operar. 0 = no cambia nada. <span class="codigo">vivo.py · analiza (efecto)</span></span>
+</div>
+
+<h2 id="precision"><small>12</small>Cirugía de precisión</h2>
+<p>Objetivo: el mínimo de neuronas que mueve un comportamiento, comprobado con frases que no se usaron para elegirlas.</p>
+<h3>1 · Reparto</h3>
+<p>Las frases <math><mi>A</mi></math> y <math><mi>B</mi></math> se barajan (semilla fija) y se parten en dos: una mitad para <b>elegir</b> y otra para <b>comprobar</b>. De las frases neutras, 24 para elegir y 40 para medir el daño.</p>
+<h3>2 · La medida del comportamiento</h3>
+<div class="f">
+<math display="block"><mi>M</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mo>|</mo><mi>A</mi><mo>|</mo></mrow></mfrac><munder><mo>∑</mo><mrow><mi>s</mi><mo>∈</mo><mi>A</mi></mrow></munder><mi>λ</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>−</mo><mfrac><mn>1</mn><mrow><mo>|</mo><mi>B</mi><mo>|</mo></mrow></mfrac><munder><mo>∑</mo><mrow><mi>s</mi><mo>∈</mo><mi>B</mi></mrow></munder><mi>λ</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mspace width="2em"/><mi>λ</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><msub><mi>T</mi><mi>s</mi></msub></mfrac><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>T</mi><mi>s</mi></msub></munderover><msub><mi>log</mi><mn>2</mn></msub><mi>p</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>x</mi><mrow><mo>&lt;</mo><mi>t</mi></mrow></msub><mo stretchy="false">)</mo></math>
+<span class="donde"><math><mi>M</mi></math> sube cuando el modelo prefiere escribir como <math><mi>A</mi></math> antes que como <math><mi>B</mi></math> (bits por palabra; es la medida de ActAdd, Turner et al. 2023). <span class="codigo">precision.py · _bits_por_frase, _mide</span></span>
+</div>
+<h3>3 · El orden causal (attribution patching)</h3>
+<div class="f">
+<math display="block"><msub><mi>G</mi><mi>n</mi></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>s</mi><mo>,</mo><mi>t</mi></mrow></munder><mfrac><mrow><mo>∂</mo><mi>M</mi></mrow><mrow><mo>∂</mo><msub><mi>a</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mfrac><mspace width="1.6em"/><msub><mover><mi>E</mi><mo>^</mo></mover><mi>n</mi></msub><mo>=</mo><msub><mi>Δ</mi><mi>n</mi></msub><msub><mi>G</mi><mi>n</mi></msub><mspace width="1.6em"/><msub><mover><mi>D</mi><mo>^</mo></mover><mi>n</mi></msub><mo>=</mo><mi>max</mi><mrow><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mspace width="0.2em"/><mo>−</mo><mi>s</mi><mspace width="0.1em"/><msub><mi>Δ</mi><mi>n</mi></msub><mfrac><mrow><mo>∂</mo><msub><mover><mi>λ</mi><mo>¯</mo></mover><mtext>neutro</mtext></msub></mrow><mrow><mo>∂</mo><msub><mi>a</mi><mi>n</mi></msub></mrow></mfrac><mo stretchy="false">)</mo></mrow><mspace width="1.6em"/><msub><mi>π</mi><mi>n</mi></msub><mo>=</mo><msub><mover><mi>E</mi><mo>^</mo></mover><mi>n</mi></msub><mo>−</mo><msub><mover><mi>D</mi><mo>^</mo></mover><mi>n</mi></msub></math>
+<span class="donde">Primer orden de Taylor (Nanda 2023; Syed et al. 2023): <math><msub><mover><mi>E</mi><mo>^</mo></mover><mi>n</mi></msub></math> estima cuánto subiría <math><mi>M</mi></math> sumando <math><msub><mi>Δ</mi><mi>n</mi></msub></math>, y <math><msub><mover><mi>D</mi><mo>^</mo></mover><mi>n</mi></msub></math> cuánto empeoraría el texto neutro (<math><mi>s</mi><mo>=</mo><mo>+</mo><mn>1</mn></math> al implantar, <math><mi>s</mi><mo>=</mo><mo>−</mo><mn>1</mn></math> al quitar). Dos pasadas hacia atrás para toda la red. Se ordenan por <math><mi>π</mi></math> y se quedan las 1.024 primeras con <math><mi>π</mi><mo>&gt;</mo><mn>0</mn></math>. <span class="codigo">precision.py · _gradiente, busca</span></span>
+</div>
+<h3>4 · La comprobación de verdad</h3>
+<p>El gradiente solo ordena. Después, con las frases de comprobar, se operan de verdad las <math><mi>k</mi><mo>∈</mo><mo>{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>1024</mn><mo>}</mo></math> primeras a intensidad <math><mi>x</mi><mo>∈</mo><mo>{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo>}</mo></math>:</p>
+<div class="f">
+<math display="block"><mi>E</mi><mo stretchy="false">(</mo><mi>k</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>s</mi><mspace width="0.1em"/><mo stretchy="false">(</mo><msub><mi>M</mi><mrow><mi>k</mi><mo>,</mo><mi>x</mi></mrow></msub><mo>−</mo><mi>M</mi><mo stretchy="false">)</mo><mspace width="2em"/><mtext>daño</mtext><mo stretchy="false">(</mo><mi>k</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mover><mi>λ</mi><mo>¯</mo></mover><mtext>neutro</mtext></msub><mo>−</mo><msubsup><mover><mi>λ</mi><mo>¯</mo></mover><mtext>neutro</mtext><mrow><mo stretchy="false">(</mo><mi>k</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></msubsup></math>
+<math display="block"><mtext>codo:</mtext><mspace width="0.5em"/><msup><mi>k</mi><mo>*</mo></msup><mo>=</mo><mi>min</mi><mo>{</mo><mi>k</mi><mo>:</mo><mi>E</mi><mo stretchy="false">(</mo><mi>k</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≥</mo><mn>0,8</mn><mspace width="0.15em"/><munder><mi>max</mi><msup><mi>k</mi><mo>′</mo></msup></munder><mi>E</mi><mo stretchy="false">(</mo><msup><mi>k</mi><mo>′</mo></msup><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>}</mo></math>
+<math display="block"><mtext>en palabras:</mtext><mspace width="0.4em"/><mn>100</mn><mo stretchy="false">(</mo><msup><mn>2</mn><mi>E</mi></msup><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mtext> % más probable</mtext></math>
+<span class="donde">Daño positivo = el texto normal se vuelve menos probable. <span class="codigo">precision.py · busca</span></span>
+</div>
+<h3>5 · Los dos controles</h3>
+<div class="f">
+<math display="block"><mtext>azar: </mtext><mi>k</mi><mtext> neuronas al azar, mismo operador, 4 sorteos (media ± desviación)</mtext></math>
+<math display="block"><mtext>correlación: las </mtext><mi>k</mi><mtext> de mayor </mtext><mo>|</mo><msub><mi>t</mi><mi>n</mi></msub><mo>|</mo><mo>,</mo><mspace width="1em"/><msub><mi>t</mi><mi>n</mi></msub><mo>=</mo><mfrac><msub><mi>Δ</mi><mi>n</mi></msub><msqrt><mrow><msubsup><mi>v</mi><mi>A</mi><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>/</mo><mo>|</mo><mi>A</mi><mo>|</mo><mo>+</mo><msubsup><mi>v</mi><mi>B</mi><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>/</mo><mo>|</mo><mi>B</mi><mo>|</mo></mrow></msqrt></mfrac><mspace width="1em"/><mtext>(Welch)</mtext></math>
+<span class="donde">La correlación es lo que hace una «zona»: elegir las que más cambian entre <math><mi>A</mi></math> y <math><mi>B</mi></math>. Medido con «pirata»: a igual número de neuronas, las de correlación mueven casi lo mismo que el azar y las de orden causal sí mueven el comportamiento.</span>
+</div>
+
+<h2 id="mapas"><small>13</small>Quirófano: mapas de zonas</h2>
+<p>Cada mapa tiene facetas (un patrón con un hueco <math><mo>{</mo><mi>x</mi><mo>}</mo></math>) con frases del tema y frases de control.</p>
+<div class="f">
+<math display="block"><msub><mtext>pico</mtext><mi>n</mi></msub><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>a</mi><mi>n</mi></msub><mo stretchy="false">(</mo><msup><mi>t</mi><mo>*</mo></msup><mo stretchy="false">)</mo><mo>,</mo><mspace width="0.6em"/><msup><mi>t</mi><mo>*</mo></msup><mo>=</mo><munder><mrow><mi>arg</mi><mspace width="0.2em"/><mi>max</mi></mrow><mrow><mi>t</mi><mo>∈</mo><mtext>hueco</mtext></mrow></munder><mo>|</mo><msub><mi>a</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>|</mo><mspace width="2em"/><msub><mi>u</mi><mi>n</mi></msub><mo>=</mo><msub><mi>Q</mi><mn>0,95</mn></msub><mo stretchy="false">(</mo><mo>|</mo><msub><mtext>pico</mtext><mi>n</mi></msub><mo>|</mo><mtext> en los controles</mtext><mo stretchy="false">)</mo></math>
+<math display="block"><mtext>encendida en </mtext><mi>p</mi><mo>⇔</mo><mo>|</mo><msub><mtext>pico</mtext><mi>n</mi></msub><mo>|</mo><mo>&gt;</mo><msub><mi>u</mi><mi>n</mi></msub><mspace width="0.4em"/><mo>∧</mo><mspace width="0.4em"/><mtext>en el 10 % superior de su capa</mtext><mspace width="0.4em"/><mo>∧</mo><mspace width="0.4em"/><mtext>entre el 2 % de la red con mayor </mtext><mo>|</mo><msub><mtext>pico</mtext><mi>n</mi></msub><mo>|</mo><mo>/</mo><msub><mi>u</mi><mi>n</mi></msub></math>
+<math display="block"><msub><mi>C</mi><mi>n</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>F</mi></mfrac><munderover><mo>∑</mo><mrow><mi>f</mi><mo>=</mo><mn>1</mn></mrow><mi>F</mi></munderover><mfrac><mn>1</mn><msub><mi>P</mi><mi>f</mi></msub></mfrac><munder><mo>∑</mo><mrow><mi>p</mi><mo>∈</mo><mi>f</mi></mrow></munder><mn mathvariant="bold">1</mn><mo>[</mo><mtext>encendida en </mtext><mi>p</mi><mo>]</mo><mspace width="2em"/><mtext>zona</mtext><mo>=</mo><mo>{</mo><mi>n</mi><mo>:</mo><msub><mi>C</mi><mi>n</mi></msub><mo>≥</mo><msup><mi>u</mi><mo>*</mo></msup><mo>}</mo></math>
+<math display="block"><msup><mi>u</mi><mo>*</mo></msup><mo>=</mo><mi>min</mi><mo>{</mo><mi>u</mi><mo>∈</mo><mo>{</mo><mn>0,10</mn><mo>,</mo><mn>0,15</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>1</mn><mo>}</mo><mo>:</mo><mfrac><mrow><msub><mi mathvariant="double-struck">E</mi><mtext>azar</mtext></msub><mo>[</mo><mo>#</mo><mo>{</mo><mi>C</mi><mo>≥</mo><mi>u</mi><mo>}</mo><mo>]</mo></mrow><mrow><mo>#</mo><mo>{</mo><mi>C</mi><mo>≥</mo><mi>u</mi><mo>}</mo></mrow></mfrac><mo>≤</mo><mn>0,10</mn><mo>}</mo></math>
+<span class="donde">El tope del 2 % evita que las frases largas enciendan más solo por ser largas. El azar se calcula barajando 100 veces las etiquetas tema/control dentro de cada faceta. Validación: se busca la zona sin una faceta y se mide si reconoce sus frases (AUC; 0,5 = azar). <span class="codigo">motor.py · encender, cobertura, umbral_auto, azar, validar</span></span>
+</div>
+<p><b>Apagar la zona:</b> sus 100 neuronas principales se llevan a <math><msub><mi>μ</mi><mi>n</mi></msub></math> (el operador «silenciar» de la sección 11) y se mide cuánto sube la sorpresa del modelo en texto del tema, buscando la zona en la mitad de las facetas y midiendo en la otra, en 5 repartos al azar. Se compara con 100 neuronas al azar con el mismo reparto por capas. <span class="codigo">mapa.py · nll, apagado</span></p>
+
+<h2 id="masivo"><small>14</small>Quirófano: mapeo masivo</h2>
+<p>Con miles de frases el barajado ya no sirve y se usa una prueba exacta. El fondo neutro se parte en dos: con una mitad se fija el umbral <math><msub><mi>u</mi><mi>n</mi></msub></math> y con la otra se mide la tasa normal de cada neurona.</p>
+<div class="f">
+<math display="block"><msub><mi>p</mi><mrow><mn>0</mn><mo>,</mo><mi>n</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>e</mi><mi>n</mi></msub><mo>+</mo><mn>1</mn></mrow><mrow><mi>F</mi><mo>+</mo><mn>2</mn></mrow></mfrac><mspace width="2em"/><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>≥</mo><msub><mi>k</mi><mi>n</mi></msub><mo stretchy="false">)</mo><mo>,</mo><mspace width="0.4em"/><mi>X</mi><mo>∼</mo><mi>Bin</mi><mo stretchy="false">(</mo><mi>m</mi><mo>,</mo><msub><mi>p</mi><mrow><mn>0</mn><mo>,</mo><mi>n</mi></mrow></msub><mo stretchy="false">)</mo><mo>&lt;</mo><mfrac><mn>0,01</mn><mi>N</mi></mfrac><mspace width="0.6em"/><mo>∧</mo><mspace width="0.6em"/><mfrac><msub><mi>k</mi><mi>n</mi></msub><mi>m</mi></mfrac><mo>≥</mo><mn>2</mn><msub><mi>p</mi><mrow><mn>0</mn><mo>,</mo><mi>n</mi></mrow></msub><mspace width="0.6em"/><mo>∧</mo><mspace width="0.6em"/><mfrac><msub><mi>k</mi><mi>n</mi></msub><mi>m</mi></mfrac><mo>≥</mo><mn>0,1</mn></math>
+<span class="donde"><math><msub><mi>e</mi><mi>n</mi></msub></math> de <math><mi>F</mi></math> frases de fondo encienden la neurona (con suavizado de Laplace); <math><msub><mi>k</mi><mi>n</mi></msub></math> de las <math><mi>m</mi></math> frases de la categoría. Corrección de Bonferroni por las <math><mi>N</mi></math> neuronas. Validación en 5 pliegues: se adivina la categoría de frases no vistas; el acierto lleva su intervalo de Wilson al 95 % y se compara con elegir siempre la categoría más grande. <span class="codigo">masivo.py · significativas, mapea</span></span>
+</div>
+
+<h2 id="limites"><small>15</small>Lo que no se ve</h2>
+<ul>
+  <li><b>La atención.</b> Mueve información entre palabras y no se dibuja: los caminos y la ficha muestran solo el camino directo por los pesos del MLP.</li>
+  <li><b>Lo lineal.</b> Contribuciones y orden causal son aproximaciones de primer orden; por eso todo lo que se afirma de un operador se comprueba operando de verdad y comparando con el azar.</li>
+  <li><b>La superposición.</b> Una neurona participa en muchas ideas a la vez: una «zona» no es un interruptor limpio, y quitarla estropea otras cosas. Por eso se mide el daño.</li>
+  <li><b>El tamaño.</b> Es un modelo de 0,5 mil millones de parámetros, con pocas frases por prueba: los números son de este modelo y de estas frases.</li>
+</ul>
+</article>
+</div>
+</body>
+</html>

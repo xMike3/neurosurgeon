@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#08090b">
+<title>NeuroSurgeon</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="NeuroSurgeon">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root { color-scheme: dark; --tinta: #eeece8; --tinta2: #b8b6b0; --tinta3: #8d8b85; --linea: #262a30; --vivo: #7df0c0; --exc: #ff8c38;
+  --sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, system-ui, sans-serif; --mono: "Cascadia Mono", "SF Mono", Consolas, monospace; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { background: #08090b; color: var(--tinta); font: 15px/1.5 var(--sans); display: grid; place-items: center; min-height: 100dvh; padding: 24px 16px; }
+main { width: min(980px, 100%); }
+h1 { font-size: 34px; letter-spacing: -0.02em; margin: 0 0 4px; }
+.sub { color: var(--tinta2); margin: 0 0 28px; max-width: 60ch; }
+.cuartos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+body > .barra { position: fixed; top: 0; left: 0; right: 0; }
+body { padding-top: calc(var(--cabh) + 28px) !important; place-items: start center !important; }
+a.sala.m:hover, a.sala.m:focus-visible { border-color: #8fc0ff; }
+.sala.m .eti { color: #8fc0ff; }
+a.sala { display: grid; gap: 8px; align-content: start; text-decoration: none; color: var(--tinta); background: #101215; border: 1px solid var(--linea); border-radius: 14px; padding: 24px; min-height: 220px; transition: border-color .15s; }
+a.sala:hover, a.sala:focus-visible { border-color: var(--vivo); outline: none; }
+a.sala.q:hover, a.sala.q:focus-visible { border-color: var(--exc); }
+.sala .eti { font: 600 12px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--vivo); }
+.sala.q .eti { color: var(--exc); }
+.sala h2 { font-size: 26px; margin: 0; }
+.sala p { margin: 0; color: var(--tinta2); }
+.sala ul { margin: 6px 0 0; padding-left: 18px; color: var(--tinta2); font-size: 14px; }
+.pie { margin-top: 22px; color: var(--tinta3); font-size: 13.5px; }
+.extra { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 16px; }
+button.sala { font: inherit; text-align: left; cursor: pointer; display: grid; gap: 8px; align-content: start; color: var(--tinta); background: #101215; border: 1px solid var(--linea); border-radius: 14px; padding: 24px; }
+button.sala:hover, button.sala:focus-visible { border-color: #b98cff; outline: none; }
+.sala.g .eti { color: #b98cff; }
+section.sala { display: grid; gap: 8px; align-content: start; background: #101215; border: 1px solid var(--linea); border-radius: 14px; padding: 24px; }
+.sala.ipad .eti { color: #8fc0ff; }
+.sala ol { margin: 0; padding-left: 20px; color: var(--tinta2); font-size: 14.5px; display: grid; gap: 6px; }
+.sala ol b { color: var(--tinta); }
+.sala .nota { font-size: 13px; color: var(--tinta3); }
+.sala code { font-family: var(--mono); font-size: 13px; }
+.pie code { font-family: var(--mono); color: var(--tinta2); }
+</style>
+<link rel="stylesheet" href="/comun.css">
+</head>
+<body>
+<header class="cab barra">
+  <a class="logo" href="/" aria-label="NeuroSurgeon: inicio"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#0e1217"/><g fill="none" stroke="#3d4955" stroke-width="1.1" stroke-dasharray="1.1 1.7"><ellipse cx="6.5" cy="15" rx="2.3" ry="9.5"/><ellipse cx="12.2" cy="15" rx="2.3" ry="9.5"/><ellipse cx="17.8" cy="15" rx="2.3" ry="9.5"/><ellipse cx="23.5" cy="15" rx="2.3" ry="9.5"/></g><path d="M6.5 19.5L12.2 10.5L17.8 17L23.5 9" fill="none" stroke="#ff9a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="19.5" r="1.8" fill="#c2367f"/><circle cx="12.2" cy="10.5" r="1.8" fill="#f0603a"/><circle cx="17.8" cy="17" r="1.8" fill="#ffb347"/><circle cx="23.5" cy="9" r="2.2" fill="#fff4cf"/></svg><span>NeuroSurgeon</span></a>
+  <nav class="salas" aria-label="Salas"><a href="/box"><i></i>En vivo</a><a href="/quirofano"><i></i>Quirófano</a><a href="/matematicas"><i></i>Matemáticas</a></nav>
+</header>
+<main>
+  <h1>NeuroSurgeon</h1>
+  <p class="sub">Interpretabilidad de un modelo de lenguaje real, en tu ordenador. Lo que se ve son activaciones: los pesos no cambian.</p>
+  <div class="cuartos">
+    <a class="sala" href="/box">
+      <span class="eti">Box en vivo</span>
+      <h2>Observar y estimular</h2>
+      <p>Escribe o habla y mira el cerebro reaccionar palabra a palabra, sin temas ni rutas predefinidas.</p>
+      <ul><li>Incertidumbre, sorpresa, perplejidad y riesgo de inventar, con su percentil</li><li>Listas que pintan el cerebro y ficha de cada neurona</li><li>Cirugía de precisión: las neuronas exactas de un comportamiento</li></ul>
+    </a>
+    <a class="sala q" href="/quirofano">
+      <span class="eti">Quirófano</span>
+      <h2>Mapear regiones</h2>
+      <p>Sube miles de prompts con categorías y encuentra qué partes del cerebro van con cada una.</p>
+      <ul><li>Mapeo masivo y biblioteca de mapeos</li><li>Prompt para que otra IA te escriba las listas</li><li>Probar frases, estudiar zonas, comparar</li></ul>
+    </a>
+    <a class="sala m" href="/matematicas">
+      <span class="eti">Matemáticas</span>
+      <h2>Cada fórmula</h2>
+      <p>Qué es exactamente cada número, cada color y cada operación: con su fórmula, sus supuestos y dónde está en el código.</p>
+      <ul><li>Normalidad de cada neurona (z) y escala de color</li><li>Acumulado, zonas y contraste</li><li>Operadores de cirugía y su comprobación</li></ul>
+    </a>
+  </div>
+  <div class="extra">
+    <button class="sala g" id="gen" type="button">
+      <span class="eti">Generar prompts</span>
+      <h2>Listas con otra IA</h2>
+      <p>Eliges qué estudiar (emociones, intensidad, una zona concreta, temas…), copias el encargo y se lo pegas a ChatGPT, Claude o Gemini. Lo que te devuelva lo lanzas en vivo o lo mapeas.</p>
+    </button>
+    <section class="sala ipad" id="ipad">
+      <h2 id="ipad-t">Abrirlo en el iPad</h2>
+      <ol id="ipad-pasos">
+        <li>En el iPad, instala <b>Tailscale</b> (App Store) y entra con la misma cuenta que en este ordenador.</li>
+        <li>En este ordenador, doble clic en <b>«NeuroSurgeon en el iPad»</b> del Escritorio (o <code>Abrir-en-iPad.bat</code>).</li>
+        <li>En Safari del iPad abre <b id="ipad-url">https://…:8443</b></li>
+        <li>Compartir → <b>Añadir a pantalla de inicio</b>: queda como una app.</li>
+      </ol>
+      <p class="nota">El ordenador tiene que estar encendido con la ventana negra abierta: el modelo corre aquí, el iPad solo lo muestra. El micrófono funciona porque la dirección es https.</p>
+    </section>
+  </div>
+  <p class="pie" id="pie"></p>
+</main>
+<script src="/generador.js"></script>
+<script>
+document.getElementById("gen").onclick = () => Generador.abre();
+fetch("/api/mapa").then(r => r.json()).then(d => {
+  const url = d.tailscale ? `https://${d.tailscale}:8443` : null;
+  if (url) document.getElementById("ipad-url").textContent = url;
+  if (location.hostname.endsWith(".ts.net")) {
+    document.getElementById("ipad-t").textContent = "Ya estás conectado por Tailscale";
+    document.getElementById("ipad-pasos").innerHTML = "<li>Compartir → <b>Añadir a pantalla de inicio</b> para tenerlo como una app.</li><li>Para hablar, pulsa <b>Hablar</b> en la Box y acepta el micrófono.</li>";
+  }
+}).catch(() => {});
+fetch("/api/modelos").then(r => r.json()).then(d => {
+  document.getElementById("pie").textContent = (d.gpu ? "Funcionando en tu " + d.gpu : "Funcionando en CPU") +
+    (location.hostname.endsWith(".ts.net") ? " · conectado por Tailscale" : " · para el iPad, ejecuta Abrir-en-iPad.bat");
+}).catch(() => {});
+</script>
+</body>
+</html>

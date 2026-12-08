@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuroSurgeon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#eaf0ff;--muted:#8694b4;--line:#1a2740;--teal:#39e2d7;--panel:rgba(10,16,30,.74)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(1400px 900px at 50% -10%,#0f2140 0%,#05080f 62%),#05080f;
+  color:var(--ink);font:15px/1.5 'Inter',system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+#stage{position:fixed;inset:0;touch-action:none}
+.hud{position:fixed;z-index:5}
+.lab{font:600 10px/1 'Inter';letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 9px}
+.pan{background:var(--panel);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px);
+  border:1px solid var(--line);border-radius:13px;padding:12px 13px;pointer-events:auto}
+#top{left:clamp(14px,3vw,24px);top:clamp(12px,2.5vw,20px);max-width:min(52vw,420px);pointer-events:none}
+#top .eye{display:inline-flex;align-items:center;gap:8px;color:var(--teal);font:600 11px/1 'Inter';
+  letter-spacing:.16em;text-transform:uppercase;margin:0 0 9px}
+#top .eye::before{content:"";width:20px;height:1px;background:var(--teal)}
+#top h1{font:700 clamp(21px,3.2vw,32px)/1.03 'Space Grotesk';letter-spacing:-.02em;margin:0}
+#top p{color:var(--muted);margin:7px 0 0;font-size:13px;line-height:1.5}
+#models{right:clamp(14px,3vw,24px);top:clamp(12px,2.5vw,20px);width:min(80vw,228px)}
+#models select{width:100%;background:#070d1a;border:1px solid #2a3a5c;border-radius:9px;color:var(--ink);
+  padding:9px 10px;font:500 13.5px 'Inter';cursor:pointer}
+#models .dev{margin-top:9px;font:500 11px/1.4 'JetBrains Mono',monospace;color:var(--muted)}
+#models .dev b{color:#64f0e2}
+#tops{right:clamp(14px,3vw,24px);top:140px;width:min(80vw,228px);max-height:32vh;overflow:auto}
+.trow{display:flex;justify-content:space-between;gap:8px;font:500 11.5px/1.7 'JetBrains Mono',monospace}
+.trow .l{color:var(--muted)}.trow .v{color:var(--ink)}
+#sent{left:clamp(14px,3vw,24px);bottom:clamp(96px,16vh,150px);width:min(70vw,220px)}
+.srow{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.srow .sl{width:26px;font:500 10px/1 'JetBrains Mono',monospace;color:var(--muted)}
+.strack{position:relative;flex:1;height:8px;background:#0c1424;border-radius:4px}
+.strack::before{content:"";position:absolute;left:50%;top:-1px;bottom:-1px;width:1px;background:#2a3a5c}
+.sfill{position:absolute;top:0;height:100%;border-radius:4px}
+.sfill.joy{background:#fbbf24}.sfill.sad{background:#60a5fa}
+.sleg{display:flex;justify-content:space-between;font:500 9.5px/1 'Inter';color:var(--muted);margin-top:6px}
+.sleg .j{color:#fbbf24}.sleg .s{color:#60a5fa}
+#ctl{left:50%;transform:translateX(-50%);bottom:clamp(12px,2.5vw,20px);width:min(94vw,780px);padding:13px}
+.ex{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px;justify-content:center}
+.chip{appearance:none;cursor:pointer;background:#0b13227a;color:var(--ink);border:1px solid var(--line);
+  border-radius:999px;padding:7px 12px;font:500 12.5px/1 'Inter';transition:transform .12s,border-color .14s}
+.chip:hover{transform:translateY(-1px);border-color:var(--teal)}
+.row{display:flex;gap:7px;align-items:center}
+.row input{flex:1;min-width:0;background:#070d1aad;border:1px solid #2a3a5c;border-radius:11px;color:var(--ink);
+  padding:11px 13px;font:500 14px/1.2 'Inter'}
+.row input:focus{outline:none;border-color:var(--teal)}
+.btn{appearance:none;cursor:pointer;border:0;border-radius:11px;padding:11px 16px;font:600 13.5px/1 'Inter';
+  color:#05101a;background:linear-gradient(180deg,#5cf0e4,#2ec7bd);white-space:nowrap;transition:filter .12s,transform .12s}
+.btn:hover{filter:brightness(1.07)}.btn:active{transform:translateY(1px)}
+.btn.g{background:#131e34cc;color:var(--ink);border:1px solid #2a3a5c}
+.tokbar{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:11px;justify-content:center}
+.tok{appearance:none;cursor:pointer;background:#0a1322;border:1px solid #223253;border-radius:7px;color:#cdd6ee;
+  padding:5px 8px;font:500 12px/1 'JetBrains Mono',monospace;transition:all .12s}
+.tok[aria-pressed="true"]{background:#13324a;border-color:var(--teal);color:#fff}
+.leg{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:10px;color:#56639f;
+  font:500 10px/1 'JetBrains Mono',monospace;letter-spacing:.05em}
+.leg .bar{width:110px;height:6px;border-radius:4px;background:linear-gradient(90deg,#1a1a5a,#0a8cd9,#27d980,#f2d920,#f24020)}
+#status{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;
+  font:600 14px/1.5 'Inter';color:var(--teal);text-align:center;background:rgba(6,12,24,.75);
+  padding:14px 20px;border-radius:12px;border:1px solid var(--line);display:none;max-width:70vw}
+@media(max-width:620px){#top{max-width:58vw}#top p{display:none}#tops,#sent{display:none}#top h1{font-size:18px}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+
+<div class="hud" id="top">
+  <span class="eye">Interpretabilidad · activaciones reales</span>
+  <h1>NeuroSurgeon</h1>
+  <p>Cada punto es una neurona de tu modelo. Mete un prompt y mira qué se enciende,
+     token a token.</p>
+</div>
+
+<div class="hud pan" id="models">
+  <p class="lab">Modelo</p>
+  <select id="model"></select>
+  <div class="dev" id="dev">dispositivo: <b>…</b></div>
+</div>
+
+<div class="hud pan" id="tops"><p class="lab">Neuronas más activas · token actual</p><div id="topbody"></div></div>
+
+<div class="hud pan" id="sent">
+  <p class="lab">Eje alegría ↔ tristeza · por capa</p>
+  <div id="sentbody"></div>
+  <div class="sleg"><span class="s">◄ tristeza</span><span class="j">alegría ►</span></div>
+</div>
+
+<div class="hud pan" id="ctl">
+  <div class="ex" id="ex"></div>
+  <div class="row">
+    <input id="txt" type="text" placeholder="Escribe un prompt y pulsa Analizar" autocomplete="off">
+    <button class="btn" id="run">Analizar</button>
+  </div>
+  <div class="tokbar" id="tokbar"></div>
+  <div class="leg"><span>bajo</span><span class="bar"></span><span>alto</span><span style="margin-left:8px">|activación|</span></div>
+</div>
+
+<div id="status"></div>
+
+<script src="/three.min.js"></script>
+<script>
+{
+  const el=id=>document.getElementById(id);
+  const status=m=>{const s=el("status");if(!m){s.style.display="none";return;}s.style.display="block";s.textContent=m;};
+  const EXAMPLES=["I am so happy today, what a wonderful day",
+                  "I feel so sad and lonely tonight",
+                  "The function returns a list of numbers",
+                  "Once upon a time in a distant kingdom"];
+  if(!window.THREE){status("No se cargó three.min.js (¿está junto a index.html?)");}
+  else main();
+
+  function main(){
+  const stage=el("stage");
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  stage.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.fog=new THREE.FogExp2(0x05080f,0.0042);
+  const camera=new THREE.PerspectiveCamera(55,1,0.1,4000);
+
+  function glowTex(){const c=document.createElement("canvas");c.width=c.height=64;const g=c.getContext("2d");
+    const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,"rgba(255,255,255,1)");
+    gr.addColorStop(.25,"rgba(255,255,255,.6)");gr.addColorStop(1,"rgba(255,255,255,0)");
+    g.fillStyle=gr;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);}
+  const spr=glowTex();
+
+  let sd=7;const srnd=()=>(sd=sd*16807%2147483647)/2147483647;
+  const SN=900,sPos=new Float32Array(SN*3);
+  for(let i=0;i<SN;i++){let x,y,z;do{x=srnd()*2-1;y=srnd()*2-1;z=srnd()*2-1;}while(x*x+y*y+z*z>1||x*x+y*y+z*z<.3);
+    const R=360+srnd()*620;sPos[i*3]=x*R;sPos[i*3+1]=y*R;sPos[i*3+2]=z*R;}
+  const sg=new THREE.BufferGeometry();sg.setAttribute("position",new THREE.BufferAttribute(sPos,3));
+  scene.add(new THREE.Points(sg,new THREE.PointsMaterial({size:1.2,color:0x38496f,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,opacity:.6})));
+
+  const STOPS=[[0.08,0.08,0.4],[0.04,0.55,0.86],[0.15,0.85,0.5],[0.95,0.85,0.13],[0.95,0.25,0.13]];
+  function cmap(t){t=t<0?0:t>1?1:t;const x=t*(STOPS.length-1),i=Math.floor(x),f=x-i,
+    a=STOPS[i],b=STOPS[Math.min(i+1,STOPS.length-1)];
+    return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f];}
+
+  let pts=null,lines=null,meta=[],DATA=null,selTok=0;
+  const GA=2.399963;
+
+  function build(nL,S){
+    if(pts){scene.remove(pts);pts.geometry.dispose();pts.material.dispose();}
+    if(lines){scene.remove(lines);lines.geometry.dispose();lines.material.dispose();}
+    meta=[];const SPAN=150,RAD=30;
+    const pos=new Float32Array(nL*S*3),col=new Float32Array(nL*S*3);let k=0;
+    for(let L=0;L<nL;L++){const x=(nL>1?(L/(nL-1)-0.5):0)*SPAN;
+      for(let s=0;s<S;s++){const a=s*GA,r=Math.sqrt((s+0.5)/S)*RAD;
+        pos[k*3]=x;pos[k*3+1]=r*Math.cos(a);pos[k*3+2]=r*Math.sin(a);meta.push({L,s});k++;}}
+    const g=new THREE.BufferGeometry();
+    g.setAttribute("position",new THREE.BufferAttribute(pos,3));
+    g.setAttribute("color",new THREE.BufferAttribute(col,3));
+    pts=new THREE.Points(g,new THREE.PointsMaterial({size:2.4,map:spr,vertexColors:true,
+      blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,sizeAttenuation:true,opacity:.95}));
+    scene.add(pts);
+    if(nL>1){const E=(nL-1)*S;const ep=new Float32Array(E*6),ec=new Float32Array(E*6);let e=0;
+      for(let L=0;L<nL-1;L++)for(let s=0;s<S;s++){const i=L*S+s,j=(L+1)*S+s;
+        ep[e*6]=pos[i*3];ep[e*6+1]=pos[i*3+1];ep[e*6+2]=pos[i*3+2];
+        ep[e*6+3]=pos[j*3];ep[e*6+4]=pos[j*3+1];ep[e*6+5]=pos[j*3+2];
+        for(let c=0;c<6;c++)ec[e*6+c]=[0.05,0.1,0.16][c%3];e++;}
+      const eg=new THREE.BufferGeometry();
+      eg.setAttribute("position",new THREE.BufferAttribute(ep,3));
+      eg.setAttribute("color",new THREE.BufferAttribute(ec,3));
+      lines=new THREE.LineSegments(eg,new THREE.LineBasicMaterial({vertexColors:true,
+        blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,opacity:.4}));
+      scene.add(lines);}
+  }
+
+  function recolor(){
+    if(!pts||!DATA)return;
+    const col=pts.geometry.attributes.color.array;
+    for(let n=0;n<meta.length;n++){const {L,s}=meta[n];const lay=DATA.layers[L];
+      const row=lay.grid[selTok]||[];const v=Math.abs(row[s]||0);
+      // FIX: normaliza cada token por su propia neurona top (no por el max global de la capa)
+      const denom=Math.abs((lay.top_val[selTok]||[0])[0])||1;
+      const t=v/denom;const c=cmap(t),g=0.18+t*1.5;
+      col[n*3]=0.04+c[0]*g;col[n*3+1]=0.05+c[1]*g;col[n*3+2]=0.08+c[2]*g;}
+    pts.geometry.attributes.color.needsUpdate=true;
+    let html="";for(let L=0;L<DATA.n_layers;L++){const ti=DATA.layers[L].top_idx[selTok]||[],
+      tv=DATA.layers[L].top_val[selTok]||[];
+      html+='<div class="trow"><span class="l">capa '+L+'</span><span class="v">#'+(ti[0]??"–")+
+        ' · '+((tv[0]??0).toFixed(1))+'</span></div>';}
+    el("topbody").innerHTML=html;
+  }
+
+  function drawSentiment(){
+    const S=DATA.sentiment||[];const mx=Math.max(1e-6,...S.map(Math.abs));
+    el("sentbody").innerHTML=S.map((s,L)=>{const t=s/mx,pos=t>0,w=Math.abs(t)*50;
+      return '<div class="srow"><span class="sl">L'+L+'</span><div class="strack"><div class="sfill '+
+        (pos?'joy':'sad')+'" style="'+(pos?'left:50%':'right:50%')+';width:'+w+'%"></div></div></div>';}).join("");
+  }
+
+  function buildTokens(){
+    const tb=el("tokbar");tb.innerHTML="";
+    DATA.tokens.forEach((t,i)=>{const b=document.createElement("button");b.className="tok";
+      b.textContent=t.trim()===""?"␣":t;b.onclick=()=>{selTok=i;mk();recolor();};tb.appendChild(b);});
+    const play=document.createElement("button");play.className="btn g";play.style.fontSize="11px";
+    play.style.padding="5px 9px";play.textContent="▶ recorrer";
+    play.onclick=()=>{let i=0;const iv=setInterval(()=>{selTok=i;mk();recolor();i++;
+      if(i>=DATA.tokens.length)clearInterval(iv);},360);};
+    tb.appendChild(play);
+    function mk(){[...tb.querySelectorAll(".tok")].forEach((b,i)=>b.setAttribute("aria-pressed",i===selTok));}
+    tb._mk=mk;mk();
+  }
+  function mk(){el("tokbar")._mk&&el("tokbar")._mk();}
+
+  async function loadModels(){
+    try{const r=await fetch("/api/models");const d=await r.json();
+      el("model").innerHTML=d.models.map(m=>'<option>'+m+'</option>').join("");
+      el("dev").innerHTML="dispositivo: <b>"+d.device+"</b>";
+    }catch(e){status("No encuentro el servidor. ¿Lanzaste el .bat?");}
+  }
+  async function runPrompt(){
+    const prompt=el("txt").value.trim();if(!prompt)return;
+    status("Analizando… (al cambiar de modelo, la 1ª vez descarga pesos)");
+    try{const r=await fetch("/api/run",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({model:el("model").value,prompt})});
+      if(!r.ok)throw new Error("servidor "+r.status);
+      DATA=await r.json();build(DATA.n_layers,DATA.sample);selTok=DATA.tokens.length-1;
+      buildTokens();recolor();drawSentiment();status("");
+    }catch(e){status("Error: "+e.message);}
+  }
+  el("run").onclick=runPrompt;
+  el("txt").addEventListener("keydown",e=>{if(e.key==="Enter")runPrompt();});
+  el("ex").innerHTML="";EXAMPLES.forEach(x=>{const b=document.createElement("button");b.className="chip";
+    b.textContent=x.length>32?x.slice(0,31)+"…":x;b.onclick=()=>{el("txt").value=x;runPrompt();};el("ex").appendChild(b);});
+
+  let camR=175,camTh=0.5,camPh=1.25,drag=false,lx=0,ly=0;
+  const dom=renderer.domElement;
+  dom.addEventListener("pointerdown",e=>{drag=true;lx=e.clientX;ly=e.clientY;dom.setPointerCapture(e.pointerId);});
+  dom.addEventListener("pointermove",e=>{if(!drag)return;camTh-=(e.clientX-lx)*.006;camPh-=(e.clientY-ly)*.006;
+    camPh=Math.max(.25,Math.min(2.9,camPh));lx=e.clientX;ly=e.clientY;});
+  dom.addEventListener("pointerup",()=>drag=false);
+  dom.addEventListener("wheel",e=>{e.preventDefault();camR=Math.max(80,Math.min(360,camR+e.deltaY*.14));},{passive:false});
+  function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
+  new ResizeObserver(size).observe(stage);size();
+  function loop(){if(!drag)camTh+=0.0012;
+    camera.position.set(camR*Math.sin(camPh)*Math.cos(camTh),camR*Math.cos(camPh),camR*Math.sin(camPh)*Math.sin(camTh));
+    camera.lookAt(0,0,0);renderer.render(scene,camera);requestAnimationFrame(loop);}
+  requestAnimationFrame(loop);
+
+  loadModels().then(()=>{el("txt").value=EXAMPLES[0];runPrompt();});
+  }
+}
+</script>
+</body>
+</html>

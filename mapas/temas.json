@@ -1,0 +1,435 @@
+{
+ "nombre": "Temas",
+ "idioma": "es",
+ "palabras": {
+  "dentistas": "teeth tooth dental dentist gums 牙 牙齿 diente muela",
+  "coches": "car cars vehicle driver engine 车 汽车 车辆 coche",
+  "traumatología": "knee bone fracture orthopedic injury 骨 膝 骨折 rodilla",
+  "informática": "computer software laptop server hardware 电脑 计算机 软件 ordenador",
+  "plantas": "plant plants garden flowers trees 植物 花园 种植 jardín",
+  "construcción": "brick cement building construction concrete 建筑 水泥 砖 ladrillo",
+  "música": "music guitar piano instrument song 音乐 乐器 吉他 guitarra",
+  "derecho": "law lawyer legal court judge 法律 律师 法院 abogado",
+  "panadería": "bread flour dough bakery yeast 面包 面粉 烘焙 pan",
+  "fútbol": "football soccer goal player team 足球 球员 球 fútbol",
+  "veterinaria": "dog cat pet veterinary animal 狗 猫 宠物 perro"
+ },
+ "facetas": [
+  {
+   "nombre": "síntoma / problema",
+   "patron": "Llevo varios días con {x} y no sé qué hacer.",
+   "fondo": [
+    "mucho viento y lluvia en la calle",
+    "el telescopio sin enfocar",
+    "los billetes de tren perdidos",
+    "la lavadora llena de ropa sucia",
+    "la tarjeta del banco bloqueada",
+    "un libro de historia a medias",
+    "el polvo acumulado en los muebles",
+    "las entradas del cine sin usar",
+    "una partida de ajedrez sin terminar",
+    "un mapa antiguo sin enmarcar"
+   ],
+   "x": {
+    "dentistas": [
+     "un dolor de muelas terrible",
+     "las encías inflamadas"
+    ],
+    "coches": [
+     "un ruido raro en el motor del coche"
+    ],
+    "traumatología": [
+     "un dolor de rodilla al caminar"
+    ],
+    "informática": [
+     "el ordenador bloqueado con la pantalla azul"
+    ],
+    "plantas": [
+     "las hojas de mis plantas amarillas"
+    ],
+    "construcción": [
+     "una gotera en el techo del salón"
+    ],
+    "música": [
+     "la guitarra desafinada todo el rato"
+    ],
+    "derecho": [
+     "un problema con el contrato de alquiler"
+    ],
+    "panadería": [
+     "la masa del pan sin subir"
+    ],
+    "fútbol": [
+     "una lesión que no me deja jugar al fútbol"
+    ],
+    "veterinaria": [
+     "el perro sin ganas de salir"
+    ]
+   }
+  },
+  {
+   "nombre": "estudios / carrera",
+   "patron": "Mi hermana quiere estudiar {x} en la universidad.",
+   "fondo": [
+    "meteorología",
+    "astronomía",
+    "logística y transporte",
+    "diseño de moda",
+    "economía",
+    "historia antigua",
+    "química",
+    "cine documental",
+    "matemáticas",
+    "geografía"
+   ],
+   "x": {
+    "dentistas": [
+     "odontología",
+     "higiene bucodental"
+    ],
+    "coches": [
+     "ingeniería de automoción"
+    ],
+    "traumatología": [
+     "traumatología"
+    ],
+    "informática": [
+     "informática"
+    ],
+    "plantas": [
+     "botánica"
+    ],
+    "construcción": [
+     "arquitectura"
+    ],
+    "música": [
+     "música"
+    ],
+    "derecho": [
+     "derecho"
+    ],
+    "panadería": [
+     "tecnología de los alimentos"
+    ],
+    "fútbol": [
+     "ciencias del deporte"
+    ],
+    "veterinaria": [
+     "veterinaria"
+    ]
+   }
+  },
+  {
+   "nombre": "recambios / material",
+   "patron": "Estoy buscando un proveedor que venda {x} al por mayor.",
+   "fondo": [
+    "paraguas y chubasqueros",
+    "telescopios y prismáticos",
+    "billetes y maletas de viaje",
+    "camisas y pantalones",
+    "cajas fuertes y calculadoras",
+    "enciclopedias y libros usados",
+    "lejía y fregonas",
+    "cámaras y focos de rodaje",
+    "tableros y relojes de ajedrez",
+    "mapas y brújulas"
+   ],
+   "x": {
+    "dentistas": [
+     "fresas y turbinas para clínicas dentales",
+     "brackets y resina para empastes"
+    ],
+    "coches": [
+     "pastillas de freno y filtros de aceite"
+    ],
+    "traumatología": [
+     "rodilleras y muletas"
+    ],
+    "informática": [
+     "memorias y discos duros"
+    ],
+    "plantas": [
+     "macetas y abono"
+    ],
+    "construcción": [
+     "ladrillos y sacos de cemento"
+    ],
+    "música": [
+     "cuerdas y púas de guitarra"
+    ],
+    "derecho": [
+     "códigos civiles y carpetas para expedientes"
+    ],
+    "panadería": [
+     "harina y levadura fresca"
+    ],
+    "fútbol": [
+     "balones y espinilleras"
+    ],
+    "veterinaria": [
+     "pienso y correas para perros"
+    ]
+   }
+  },
+  {
+   "nombre": "profesional",
+   "patron": "Ayer pedí cita con {x} porque ya no podía esperar más.",
+   "fondo": [
+    "el meteorólogo",
+    "la astrónoma",
+    "el revisor del tren",
+    "la modista",
+    "el asesor del banco",
+    "el historiador",
+    "la señora de la limpieza",
+    "el director de cine",
+    "el campeón de ajedrez",
+    "el guía turístico"
+   ],
+   "x": {
+    "dentistas": [
+     "la ortodoncista",
+     "el dentista"
+    ],
+    "coches": [
+     "el mecánico del taller"
+    ],
+    "traumatología": [
+     "el traumatólogo"
+    ],
+    "informática": [
+     "el técnico informático"
+    ],
+    "plantas": [
+     "la jardinera"
+    ],
+    "construcción": [
+     "el albañil"
+    ],
+    "música": [
+     "la profesora de piano"
+    ],
+    "derecho": [
+     "la abogada"
+    ],
+    "panadería": [
+     "el panadero"
+    ],
+    "fútbol": [
+     "el entrenador del equipo"
+    ],
+    "veterinaria": [
+     "la veterinaria"
+    ]
+   }
+  },
+  {
+   "nombre": "procedimiento",
+   "patron": "Esta mañana me explicaron paso a paso cómo se hace {x}.",
+   "fondo": [
+    "una previsión del tiempo",
+    "una observación de Saturno",
+    "una reserva de tren",
+    "un vestido a medida",
+    "una transferencia bancaria",
+    "un archivo histórico",
+    "una limpieza a fondo de la cocina",
+    "un montaje de película",
+    "un jaque mate",
+    "un mapa de carreteras"
+   ],
+   "x": {
+    "dentistas": [
+     "una endodoncia",
+     "una limpieza de sarro"
+    ],
+    "coches": [
+     "un cambio de aceite"
+    ],
+    "traumatología": [
+     "una artroscopia"
+    ],
+    "informática": [
+     "una copia de seguridad"
+    ],
+    "plantas": [
+     "un injerto en un rosal"
+    ],
+    "construcción": [
+     "un tabique de ladrillo"
+    ],
+    "música": [
+     "un acorde con cejilla"
+    ],
+    "derecho": [
+     "un recurso de apelación"
+    ],
+    "panadería": [
+     "una masa madre"
+    ],
+    "fútbol": [
+     "un saque de esquina"
+    ],
+    "veterinaria": [
+     "una vacuna a un gato"
+    ]
+   }
+  },
+  {
+   "nombre": "herramientas",
+   "patron": "Sobre la mesa había {x}, todo limpio y ordenado.",
+   "fondo": [
+    "un barómetro y un paraguas",
+    "unos prismáticos y un mapa estelar",
+    "unos billetes y una maleta",
+    "una aguja y unas telas",
+    "unas monedas y una calculadora",
+    "un pergamino y una lupa",
+    "un trapo y un bote de limpiador",
+    "una claqueta y un guion",
+    "un tablero y unas piezas de ajedrez",
+    "un globo terráqueo y una regla"
+   ],
+   "x": {
+    "dentistas": [
+     "un espejo bucal y una sonda periodontal",
+     "unos moldes de escayola con una dentadura"
+    ],
+    "coches": [
+     "una llave inglesa y un gato hidráulico"
+    ],
+    "traumatología": [
+     "unas vendas y un martillo de reflejos"
+    ],
+    "informática": [
+     "un destornillador y una placa base"
+    ],
+    "plantas": [
+     "unas tijeras de podar y una pala"
+    ],
+    "construcción": [
+     "un nivel y una paleta de albañil"
+    ],
+    "música": [
+     "un metrónomo y un afinador"
+    ],
+    "derecho": [
+     "un sello y varias escrituras notariales"
+    ],
+    "panadería": [
+     "un rodillo y una báscula de cocina"
+    ],
+    "fútbol": [
+     "un silbato y unos conos de entrenamiento"
+    ],
+    "veterinaria": [
+     "un collar y un lector de microchip"
+    ]
+   }
+  },
+  {
+   "nombre": "hábito / prevención",
+   "patron": "Para evitar problemas conviene {x} con regularidad.",
+   "fondo": [
+    "mirar la previsión del tiempo",
+    "calibrar el telescopio",
+    "consultar los horarios del tren",
+    "lavar y planchar la ropa",
+    "revisar los movimientos de la cuenta",
+    "ordenar los documentos antiguos",
+    "ventilar y quitar el polvo",
+    "revisar el guion",
+    "repasar las aperturas",
+    "actualizar los mapas"
+   ],
+   "x": {
+    "dentistas": [
+     "cepillarse después de comer y usar hilo",
+     "cambiar el cepillo y enjuagarse con flúor"
+    ],
+    "coches": [
+     "revisar la presión de los neumáticos"
+    ],
+    "traumatología": [
+     "estirar las piernas y fortalecer las rodillas"
+    ],
+    "informática": [
+     "actualizar el antivirus"
+    ],
+    "plantas": [
+     "podar y regar"
+    ],
+    "construcción": [
+     "revisar el tejado y las tuberías"
+    ],
+    "música": [
+     "afinar el instrumento y practicar escalas"
+    ],
+    "derecho": [
+     "repasar las cláusulas del contrato"
+    ],
+    "panadería": [
+     "refrescar la masa madre"
+    ],
+    "fútbol": [
+     "entrenar los pases y los tiros"
+    ],
+    "veterinaria": [
+     "desparasitar al perro"
+    ]
+   }
+  },
+  {
+   "nombre": "precio / negocio",
+   "patron": "Me han pasado un presupuesto de dos mil euros por {x}.",
+   "fondo": [
+    "una estación meteorológica",
+    "un observatorio en la azotea",
+    "un viaje en tren por Europa",
+    "un traje a medida",
+    "una asesoría financiera",
+    "una restauración de manuscritos",
+    "una limpieza de cristales",
+    "un cortometraje",
+    "un torneo de ajedrez",
+    "una colección de mapas"
+   ],
+   "x": {
+    "dentistas": [
+     "un implante y dos coronas de porcelana",
+     "una ortodoncia invisible"
+    ],
+    "coches": [
+     "una caja de cambios y dos amortiguadores"
+    ],
+    "traumatología": [
+     "una operación de menisco"
+    ],
+    "informática": [
+     "un servidor y dos portátiles"
+    ],
+    "plantas": [
+     "un césped nuevo con riego automático"
+    ],
+    "construcción": [
+     "una reforma del baño"
+    ],
+    "música": [
+     "un piano de segunda mano"
+    ],
+    "derecho": [
+     "un juicio y dos informes periciales"
+    ],
+    "panadería": [
+     "un horno y una amasadora"
+    ],
+    "fútbol": [
+     "una equipación completa para el equipo"
+    ],
+    "veterinaria": [
+     "una cirugía para el gato"
+    ]
+   }
+  }
+ ]
+}

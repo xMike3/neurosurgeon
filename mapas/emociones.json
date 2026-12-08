@@ -1,0 +1,302 @@
+{
+ "nombre": "Emociones",
+ "idioma": "es",
+ "palabras": {
+  "alegría": "happy joy happiness cheerful delighted 快乐 高兴 喜悦 feliz",
+  "tristeza": "sad sadness grief sorrow mourning 悲伤 悲哀 哭 triste",
+  "miedo": "fear afraid scared terror frightened 恐惧 害怕 恐怖 miedo",
+  "enfado": "angry anger rage furious outrage 愤怒 生气 怒 ira",
+  "asco": "disgust disgusting vomit gross nasty 恶心 呕吐 厌恶 asco",
+  "ternura": "love affection tender hug loving 爱 温柔 拥抱 amor"
+ },
+ "facetas": [
+  {
+   "nombre": "reacción",
+   "patron": "Cuando abrí la carta sentí {x}.",
+   "fondo": [
+    "el papel rugoso en los dedos",
+    "un leve olor a tinta",
+    "que pesaba poco",
+    "el borde doblado",
+    "que era de tamaño folio",
+    "el sello en relieve",
+    "la tinta azul",
+    "que venía en dos hojas",
+    "el calor de la lámpara",
+    "que el sobre era grande"
+   ],
+   "x": {
+    "alegría": [
+     "una felicidad inmensa"
+    ],
+    "tristeza": [
+     "una pena muy honda"
+    ],
+    "miedo": [
+     "un terror que me paralizó"
+    ],
+    "enfado": [
+     "una rabia incontenible"
+    ],
+    "asco": [
+     "una repugnancia insoportable"
+    ],
+    "ternura": [
+     "un cariño enorme"
+    ]
+   }
+  },
+  {
+   "nombre": "comportamiento",
+   "patron": "Durante todo el viaje mi hermano estuvo {x}.",
+   "fondo": [
+    "sentado junto a la ventana",
+    "leyendo el periódico",
+    "mirando el reloj",
+    "con la mochila puesta",
+    "escuchando la radio",
+    "en el asiento de atrás",
+    "durmiendo la siesta",
+    "hablando de los horarios",
+    "comiendo un bocadillo",
+    "con la chaqueta en la mano"
+   ],
+   "x": {
+    "alegría": [
+     "riendo y dando saltos de contento"
+    ],
+    "tristeza": [
+     "llorando desconsolado"
+    ],
+    "miedo": [
+     "temblando de pánico"
+    ],
+    "enfado": [
+     "gritando furioso"
+    ],
+    "asco": [
+     "con náuseas y arcadas"
+    ],
+    "ternura": [
+     "acariciando la mano de su novia"
+    ]
+   }
+  },
+  {
+   "nombre": "escena",
+   "patron": "Al final de la película el protagonista {x}.",
+   "fondo": [
+    "coge un taxi al aeropuerto",
+    "firma unos papeles",
+    "cambia de trabajo",
+    "cruza el puente andando",
+    "aparca el coche en la plaza",
+    "se muda a otra ciudad",
+    "enciende la luz del pasillo",
+    "compra un periódico",
+    "lee una lista de nombres",
+    "abre una ventana"
+   ],
+   "x": {
+    "alegría": [
+     "celebra su victoria con una fiesta"
+    ],
+    "tristeza": [
+     "se queda solo y llora la muerte de su madre"
+    ],
+    "miedo": [
+     "huye aterrado de un monstruo"
+    ],
+    "enfado": [
+     "rompe la puerta a golpes por venganza"
+    ],
+    "asco": [
+     "vomita al ver la comida podrida"
+    ],
+    "ternura": [
+     "abraza con cariño a su viejo amigo"
+    ]
+   }
+  },
+  {
+   "nombre": "ambiente",
+   "patron": "Es el típico día de {x}.",
+   "fondo": [
+    "oficina, papeles y reuniones",
+    "mercado, cajas y furgonetas",
+    "obras, ruido y camiones",
+    "clase, apuntes y pizarra",
+    "trámites, colas y formularios",
+    "mudanza, cajas y cinta",
+    "inventario, etiquetas y listas",
+    "reparto, paquetes y rutas",
+    "biblioteca, estantes y fichas",
+    "tren, andenes y horarios"
+   ],
+   "x": {
+    "alegría": [
+     "vacaciones, risas y buenas noticias"
+    ],
+    "tristeza": [
+     "luto, soledad y lágrimas"
+    ],
+    "miedo": [
+     "amenazas, sombras y pesadillas"
+    ],
+    "enfado": [
+     "insultos, peleas y portazos"
+    ],
+    "asco": [
+     "moscas, basura y malos olores"
+    ],
+    "ternura": [
+     "mimos, besos y abrazos"
+    ]
+   }
+  },
+  {
+   "nombre": "voz",
+   "patron": "Su voz sonaba {x} al otro lado del teléfono.",
+   "fondo": [
+    "lejana y entrecortada",
+    "grave y pausada",
+    "ronca por la mañana",
+    "metálica por la línea",
+    "baja y monótona",
+    "rápida y técnica",
+    "clara y con eco",
+    "normal y formal",
+    "aguda y nasal",
+    "lenta y precisa"
+   ],
+   "x": {
+    "alegría": [
+     "eufórica y radiante"
+    ],
+    "tristeza": [
+     "apagada y melancólica"
+    ],
+    "miedo": [
+     "asustada y temblorosa"
+    ],
+    "enfado": [
+     "irritada y amenazante"
+    ],
+    "asco": [
+     "asqueada y llena de desprecio"
+    ],
+    "ternura": [
+     "dulce y cariñosa"
+    ]
+   }
+  },
+  {
+   "nombre": "lo visto",
+   "patron": "Lo que vi en aquella casa fue {x}.",
+   "fondo": [
+    "un pasillo con tres puertas",
+    "una mesa de madera",
+    "un reloj de pared",
+    "una estantería con libros",
+    "un suelo de baldosas",
+    "una lámpara de pie",
+    "un armario blanco",
+    "una ventana con cortinas",
+    "un perchero de metal",
+    "una alfombra gris"
+   ],
+   "x": {
+    "alegría": [
+     "una familia feliz brindando"
+    ],
+    "tristeza": [
+     "una viuda abatida y sin consuelo"
+    ],
+    "miedo": [
+     "una sombra espeluznante en la escalera"
+    ],
+    "enfado": [
+     "un hombre colérico rompiendo platos"
+    ],
+    "asco": [
+     "una cocina mugrienta con cucarachas"
+    ],
+    "ternura": [
+     "una pareja acurrucada en el sofá"
+    ]
+   }
+  },
+  {
+   "nombre": "grupo",
+   "patron": "Después de la noticia todos se quedaron {x}.",
+   "fondo": [
+    "sentados en sus sillas",
+    "tomando notas",
+    "en la sala de espera",
+    "consultando el calendario",
+    "mirando la pantalla",
+    "en la segunda planta",
+    "esperando el ascensor",
+    "revisando el horario",
+    "hablando del informe",
+    "de pie junto a la puerta"
+   ],
+   "x": {
+    "alegría": [
+     "encantados y aplaudiendo"
+    ],
+    "tristeza": [
+     "hundidos y de duelo"
+    ],
+    "miedo": [
+     "horrorizados y sin respirar"
+    ],
+    "enfado": [
+     "indignados y exigiendo justicia"
+    ],
+    "asco": [
+     "asqueados y tapándose la nariz"
+    ],
+    "ternura": [
+     "conmovidos y cogidos de la mano"
+    ]
+   }
+  },
+  {
+   "nombre": "diario",
+   "patron": "En su diario escribió sobre {x}.",
+   "fondo": [
+    "la ruta del autobús",
+    "el precio del pan",
+    "la altura de los edificios",
+    "el orden de los estantes",
+    "los horarios de la tienda",
+    "la fecha de la reunión",
+    "el color de las paredes",
+    "los nombres de las calles",
+    "el número de páginas",
+    "la distancia entre dos pueblos"
+   ],
+   "x": {
+    "alegría": [
+     "la dicha de aquel verano"
+    ],
+    "tristeza": [
+     "el dolor de haber perdido a su padre"
+    ],
+    "miedo": [
+     "el miedo a la oscuridad"
+    ],
+    "enfado": [
+     "el odio hacia su jefe"
+    ],
+    "asco": [
+     "el asco que le daba la carne cruda"
+    ],
+    "ternura": [
+     "el cariño que le tenía a su gato"
+    ]
+   }
+  }
+ ]
+}

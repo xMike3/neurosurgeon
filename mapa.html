@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NeuroSurgeon · Quirófano</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="NeuroSurgeon">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/mapa.css">
+<link rel="stylesheet" href="/comun.css">
+<meta name="theme-color" content="#0a0b0e">
+</head>
+<body>
+<header class="cab barra">
+  <a class="logo" href="/" aria-label="NeuroSurgeon: inicio"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#0e1217"/><g fill="none" stroke="#3d4955" stroke-width="1.1" stroke-dasharray="1.1 1.7"><ellipse cx="6.5" cy="15" rx="2.3" ry="9.5"/><ellipse cx="12.2" cy="15" rx="2.3" ry="9.5"/><ellipse cx="17.8" cy="15" rx="2.3" ry="9.5"/><ellipse cx="23.5" cy="15" rx="2.3" ry="9.5"/></g><path d="M6.5 19.5L12.2 10.5L17.8 17L23.5 9" fill="none" stroke="#ff9a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="19.5" r="1.8" fill="#c2367f"/><circle cx="12.2" cy="10.5" r="1.8" fill="#f0603a"/><circle cx="17.8" cy="17" r="1.8" fill="#ffb347"/><circle cx="23.5" cy="9" r="2.2" fill="#fff4cf"/></svg><span>NeuroSurgeon</span></a>
+  <nav class="salas" aria-label="Salas"><a href="/box"><i></i>En vivo</a><a href="/quirofano" aria-current="page"><i></i>Quirófano</a><a href="/matematicas"><i></i>Matemáticas</a></nav>
+  <span id="paciente" class="paciente">Qwen2.5 0.5B · mapas y mapeos</span>
+</header>
+
+<aside class="lado" id="izq" aria-label="Zonas">
+  <button class="b pri ancho grande" id="masivo">Mapeo masivo</button>
+  <div class="fila dos">
+    <button class="b" id="importar">Una zona rápida</button>
+    <button class="b" id="meta">Prompt para otra IA</button>
+  </div>
+  <p class="ayuda">Mapeo masivo: sube muchas frases con su categoría y salen todas las zonas a la vez, validadas. Si no tienes frases, el prompt para otra IA te las prepara.</p>
+
+  <h2>Biblioteca de mapeos <span id="nombreModelo"></span></h2>
+  <p class="ayuda">Elige hasta tres zonas para superponerlas. Al elegir una cuarta se quita la más antigua.</p>
+  <div id="zonas"></div>
+
+  <section class="pesos">
+    <h2>Leer solo los pesos</h2>
+    <p class="ayuda">Sin ningún prompt: qué neuronas están cableadas para empujar hacia estas palabras. En inglés suele ir mejor.</p>
+    <form class="fila" id="fpesos">
+      <input id="tpesos" type="text" class="crece" autocomplete="off" aria-label="Palabras" placeholder="sad sadness grief">
+      <button class="b" type="submit">Leer</button>
+    </form>
+  </section>
+</aside>
+
+<main id="centro">
+  <div id="lienzo"></div>
+  <div id="etiquetas" aria-hidden="true"></div>
+  <div id="globo" role="tooltip" hidden></div>
+  <div class="arriba">
+    <div class="leyenda" id="leyenda" aria-label="Leyenda"></div>
+    <div class="modos">
+      <label><input type="checkbox" id="m-solo"> Solo lo compartido</label>
+      <label><input type="checkbox" id="m-caminos" checked> Caminos</label>
+      <button class="b fino" type="button" id="m-angulo">Mejor ángulo</button>
+    </div>
+  </div>
+  <div class="mandos">
+    <p id="actual" class="actual"></p>
+    <div class="fila" id="repro" hidden>
+      <button class="b" id="r-ant" aria-label="Anterior">Anterior</button>
+      <button class="b pri" id="r-play">Pausa</button>
+      <button class="b" id="r-sig" aria-label="Siguiente">Siguiente</button>
+      <span id="r-cuenta"></span>
+      <label class="vel" for="r-vel">Pausa <input type="range" id="r-vel" min="0.25" max="4" step="0.25" value="1.5"><output id="r-velo" for="r-vel"></output></label>
+    </div>
+    <form class="fila" id="f-frase">
+      <input id="t-frase" type="text" class="crece" autocomplete="off" aria-label="Frase" placeholder="Escribe una frase y mira qué zonas enciende">
+      <button class="b pri" type="submit">Encender</button>
+      <button class="b" type="button" id="lista">Lanzar una lista</button>
+    </form>
+    <div class="fila prog" id="trab" hidden>
+      <progress id="barra" aria-label="Cálculo en marcha"></progress>
+    </div>
+    <p id="estado" role="status"></p>
+    <div id="perfil" aria-label="Reparto de cada zona por capas"></div>
+  </div>
+</main>
+
+<aside class="lado" id="der" aria-label="Detalles">
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-frase-tab" aria-controls="p-frase" aria-selected="true">Frases</button>
+    <button role="tab" id="t-est" aria-controls="p-est" aria-selected="false">Estudiar zona</button>
+    <button role="tab" id="t-comp" aria-controls="p-comp" aria-selected="false">Comparar</button>
+  </div>
+
+  <div id="p-frase" role="tabpanel" aria-labelledby="t-frase-tab">
+    <section>
+      <h2>Zonas que enciende</h2>
+      <p class="ayuda" id="ay-frase">Escribe una frase abajo, o lanza una lista. Cada zona se compara con lo que enciende una frase neutra.</p>
+      <div id="rank"></div>
+      <label class="op"><input type="checkbox" id="m-auto" checked> Mostrar en la red las zonas que enciende</label>
+    </section>
+    <section id="s-lista" hidden>
+      <h2>Dominio de la lista</h2>
+      <p class="ayuda">Media de todas las frases lanzadas.</p>
+      <div id="rank-lista"></div>
+      <h3>Frase a frase</h3>
+      <ol id="registro" class="lista larga"></ol>
+      <button class="b ancho" id="x-lista">Descargar CSV</button>
+    </section>
+  </div>
+
+  <div id="p-est" role="tabpanel" aria-labelledby="t-est" hidden>
+    <section>
+      <div class="campo"><label for="e-zona">Zona</label><select id="e-zona"></select></div>
+      <button class="b pri ancho" id="e-play">Lanzar sus prompts uno a uno</button>
+      <p class="ayuda" id="e-ay"></p>
+    </section>
+    <section id="s-neu" hidden>
+      <h2 id="e-ntit"></h2>
+      <div id="e-neu"></div>
+    </section>
+    <section>
+      <h2>Palabras que la encienden</h2>
+      <p class="ayuda">En qué palabra alcanza el pico cada neurona de la zona, sumando todos sus prompts.</p>
+      <p class="chips" id="e-pal"></p>
+    </section>
+    <section>
+      <h2>Sus prompts</h2>
+      <p class="ayuda">Más color, más neuronas de la zona saltan en esa palabra. Pulsa uno para verlo en la red.</p>
+      <ol id="e-prompts" class="lista larga"></ol>
+    </section>
+  </div>
+
+  <div id="p-comp" role="tabpanel" aria-labelledby="t-comp" hidden>
+  <section>
+    <h2>Se superponen</h2>
+    <div id="solapes"></div>
+    <button class="b ancho" id="ver-matriz">Ver todas las zonas a la vez</button>
+  </section>
+  <div id="fichas"></div>
+  <section>
+    <h2 id="tit-n">Neuronas</h2>
+    <p class="ayuda" id="ayuda-n"></p>
+    <div class="tabla"><table>
+      <thead><tr><th>Capa · nº</th><th>Zonas</th><th>Salta con</th><th>Empuja a</th></tr></thead>
+      <tbody id="neuronas"></tbody>
+    </table></div>
+  </section>
+  </div>
+</aside>
+
+<dialog id="d-masivo" aria-labelledby="tmas">
+  <form method="dialog" id="f-masivo">
+    <h2 id="tmas">Mapeo masivo</h2>
+    <p class="ayuda">Pega o suelta un archivo con muchas frases y su categoría. Vale <code>.csv</code> con columnas <code>prompt;categoria</code>, <code>.txt</code> con <code>#&nbsp;categoría</code> encima de cada grupo, o <code>.json</code>. Al menos 2 categorías y 10 frases por categoría; mejor 100 o más.</p>
+    <div class="campo"><label for="m-nombre">Nombre del mapeo</label><input type="text" id="m-nombre" autocomplete="off" placeholder="p. ej. emociones complejas, oficios, deportes"></div>
+    <div class="campo"><label for="m-texto">Frases</label><textarea id="m-texto" spellcheck="false" placeholder="prompt;categoria&#10;&quot;Me tiembla todo antes del examen&quot;;&quot;ansiedad&quot;"></textarea></div>
+    <div class="fila">
+      <button type="button" class="b" id="m-archivo">Abrir archivo</button>
+      <input type="file" id="m-file" accept=".txt,.csv,.tsv,.json" hidden>
+    </div>
+    <div id="m-cats"></div>
+    <details class="etiquetar">
+      <summary>Etiquetar a mano</summary>
+      <p class="ayuda">Las frases que contengan un texto pasan a la categoría que digas (nueva o existente).</p>
+      <div class="fila">
+        <input type="text" id="m-busca" class="crece" autocomplete="off" aria-label="Frases que contengan" placeholder="contiene…">
+        <input type="text" id="m-a" class="crece" autocomplete="off" aria-label="Pasar a la categoría" placeholder="categoría">
+        <button type="button" class="b" id="m-etiqueta">Etiquetar</button>
+      </div>
+      <ol id="m-muestra" class="muestra"></ol>
+    </details>
+    <p id="m-cuenta" class="ayuda" role="status"></p>
+    <div class="fila pie">
+      <button type="button" class="b" id="m-cerrar">Cancelar</button>
+      <button type="submit" class="b pri">Mapear</button>
+    </div>
+  </form>
+</dialog>
+
+
+
+<dialog id="d-res" aria-labelledby="tres">
+  <div class="fila cab"><h2 id="tres"></h2><button class="b" id="r-cerrar">Cerrar</button></div>
+  <div id="res-cuerpo"></div>
+</dialog>
+
+<dialog id="d-lista" aria-labelledby="tl">
+  <form method="dialog" id="f-lista">
+    <h2 id="tl">Lanzar una lista de prompts</h2>
+    <p class="ayuda">Una frase por línea. Se lanzan una a una y se ve qué zonas enciende cada una y cuál es el dominio de todas juntas. También vale un <code>.txt</code>, <code>.csv</code> o <code>.json</code>.</p>
+    <div class="campo"><label for="l-texto">Prompts</label><textarea id="l-texto" spellcheck="false"></textarea></div>
+    <p id="l-cuenta" class="ayuda" role="status"></p>
+    <div class="fila">
+      <button type="button" class="b" id="l-archivo">Abrir archivo</button>
+      <button type="button" class="b" id="l-ejemplo">Ejemplo: dentistas</button>
+      <input type="file" id="l-file" accept=".txt,.csv,.tsv,.json" hidden>
+    </div>
+    <div class="fila pie">
+      <button type="button" class="b" id="l-cerrar">Cancelar</button>
+      <button type="submit" class="b pri">Lanzar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="d-imp" aria-labelledby="ti">
+  <form method="dialog" id="f-imp">
+    <h2 id="ti">Importar prompts</h2>
+    <p class="ayuda">Cambia los <code>___</code> por tu tema, pega tus propias frases (una por línea) o suelta aquí un archivo <code>.txt</code>, <code>.csv</code> o <code>.json</code>. Las líneas que aún tengan <code>___</code> se ignoran. Con <code>#</code> se nombra la faceta.</p>
+    <div class="campo"><label for="i-nombre">Nombre de la zona</label><input type="text" id="i-nombre" autocomplete="off" placeholder="p. ej. nostalgia, cocina, abogados"></div>
+    <div class="campo"><label for="i-texto">Prompts</label><textarea id="i-texto" spellcheck="false"></textarea></div>
+    <p id="i-cuenta" class="ayuda" role="status"></p>
+    <div class="fila">
+      <button type="button" class="b" id="i-archivo">Abrir archivo</button>
+      <button type="button" class="b" id="i-plantilla">Descargar plantilla CSV</button>
+      <button type="button" class="b" id="i-ejemplo">Rellenar con un ejemplo</button>
+      <input type="file" id="i-file" accept=".txt,.csv,.tsv,.json" hidden>
+    </div>
+    <div class="fila pie">
+      <button type="button" class="b" id="i-cerrar">Cancelar</button>
+      <button type="submit" class="b pri" id="i-ok" value="ok">Buscar la zona</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="d-mat" aria-labelledby="tm">
+  <div class="fila cab"><h2 id="tm">Todas las zonas a la vez</h2><button class="b" id="m-cerrar">Cerrar</button></div>
+  <h3>Neuronas compartidas</h3>
+  <p class="ayuda">Cuántas neuronas comparte cada par de zonas. Pasa el ratón para ver lo esperado por azar con el mismo reparto por capas. Pulsa una casilla para comparar esas dos.</p>
+  <div class="tabla grandeT"><table class="mat" id="mat-sol"></table></div>
+  <h3>Si apagas la zona, ¿el modelo pierde el tema?</h3>
+  <p class="ayuda" id="ay-ap"></p>
+  <div id="mat-ap"></div>
+</dialog>
+
+<script src="/three.min.js"></script>
+<script src="/red3d.js"></script>
+<script src="/generador.js"></script>
+<script src="/mapa.js"></script>
+</body>
+</html>
